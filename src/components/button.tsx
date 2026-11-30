@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, StyleSheet } from 'react-native';
+import { ActivityIndicator, type StyleProp, StyleSheet, type ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { type IconName, maxFontScale, opacity, radius, space, useTheme } from '@/theme';
@@ -7,7 +7,7 @@ import { AppText } from './app-text';
 import { PressableScale } from './pressable-scale';
 
 type Props = {
-  variant?: 'primary' | 'secondary' | 'text';
+  variant?: 'primary' | 'secondary' | 'text' | 'danger';
   label: string;
   onPress: () => void;
   loading?: boolean;
@@ -15,6 +15,8 @@ type Props = {
   icon?: IconName;
   accessibilityLabel?: string;
   accessibilityHint?: string;
+  /** Dùng để chia chiều rộng (vd. `flex: 1` trong hàng hai nút). */
+  style?: StyleProp<ViewStyle>;
 };
 
 /** Nút theo components.md mục 3 (biến thể primary, secondary, text; danger làm khi cần). */
@@ -27,13 +29,22 @@ export function Button({
   icon,
   accessibilityLabel,
   accessibilityHint,
+  style,
 }: Props) {
   const theme = useTheme();
   const [pressed, setPressed] = useState(false);
   const c = theme.color;
   const inactive = disabled || loading;
-  const textColor = variant === 'primary' ? 'onAccent' : variant === 'text' ? 'accent' : 'primary';
-  const iconColor = variant === 'primary' ? c.text.onAccent : variant === 'text' ? c.accent.main : c.text.primary;
+  const textColor =
+    variant === 'primary' ? 'onAccent' : variant === 'text' ? 'accent' : variant === 'danger' ? 'error' : 'primary';
+  const iconColor =
+    variant === 'primary'
+      ? c.text.onAccent
+      : variant === 'text'
+        ? c.accent.main
+        : variant === 'danger'
+          ? c.error.main
+          : c.text.primary;
 
   return (
     <PressableScale
@@ -52,8 +63,14 @@ export function Button({
         variant === 'secondary' && pressed && { backgroundColor: c.bg.raised },
         variant === 'text' && pressed && { opacity: opacity.pressed },
         variant === 'secondary' && { borderWidth: 1.5, borderColor: c.border.strong },
+        variant === 'danger' && {
+          backgroundColor: c.error.soft,
+          borderWidth: pressed ? 2.5 : 1.5,
+          borderColor: c.error.main,
+        },
         variant === 'text' && styles.text,
         disabled && { opacity: opacity.disabled },
+        style,
       ]}>
       {loading ? (
         <ActivityIndicator color={variant === 'primary' ? c.text.onAccent : c.accent.main} />

@@ -29,7 +29,7 @@
 | F1 Local Data Storage | ✅ | ✅ (144 test) | – (smoke Maestro pass) | ✅ 2026-11-30 |
 | F2 Home Screen | ✅ | ✅ (206 test) | ✅ (3 flow) | ✅ 2026-11-30 |
 | F3 Capsule Type Selection | ✅ | ✅ (222 test) | ✅ (4 flow) | ✅ 2026-11-30 |
-| F4 Create Capsule | ☐ | ☐ | ☐ | ☐ |
+| F4 Create Capsule | ✅ | ✅ (324 test) | ✅ (5 flow) | ✅ duyệt trước |
 | F5 Lock Capsule | ☐ | ☐ | ☐ | ☐ |
 | F6 Capsule Timer | ☐ | ☐ | ☐ | ☐ |
 | F7 Push Notification | ☐ | ☐ | ☐ | ☐ |
@@ -45,3 +45,7 @@
 - F2: tải lại ngầm (không nháy khung chờ) khi chạm hộp không còn tồn tại; nâng Toast thành thành phần dùng chung + ghi vào skill `futureboxes-ui` (cân nhắc ở F11/F12).
 - E2E cho lưới, đếm ngược, chạm thẻ ở Màn hình Chính: bổ sung sau khi xong F5 (có hộp để tạo).
 - `npx expo-doctor`: 8 gói lệch bản vá so với SDK; cân nhắc `npx expo install --fix`.
+
+## Ghi chú duyệt
+- F1–F3: người dùng duyệt từng tính năng.
+- F4–F14: người dùng cho phép làm liên tục, duyệt trước ngày 2026-11-30. Các câu hỏi mở phát sinh được chọn theo đề xuất của agent và ghi lại trong báo cáo/commit của từng tính năng.

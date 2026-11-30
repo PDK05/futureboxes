@@ -3,7 +3,6 @@ import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 
 import { renderWithProviders } from '../../../test/render';
-import { CreateFormPlaceholder } from './create-form-placeholder';
 import { SelectTypeScreen } from './select-type-screen';
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
@@ -125,23 +124,5 @@ describe('SelectTypeScreen (F3)', () => {
     await view.rerender(<SelectTypeScreen />);
     expect(radio('Mục tiêu')).toBeSelected();
     expect(next()).toBeEnabled();
-  });
-});
-
-describe('CreateFormPlaceholder (F4 giữ chỗ)', () => {
-  it('hiện loại đã nhận', async () => {
-    await renderWithProviders(<CreateFormPlaceholder type="goal" />);
-    expect(screen.getByText('Tạo hộp Mục tiêu')).toBeOnTheScreen();
-  });
-
-  it.each([undefined, 'abc', '', ['goal', 'memory'][1] + 'x'])('tham số loại không hợp lệ (%p): báo lỗi, không hiện loại', async (bad) => {
-    await renderWithProviders(<CreateFormPlaceholder type={bad} />);
-    expect(screen.getByRole('alert')).toHaveTextContent('Loại hộp không hợp lệ. Hãy quay lại và chọn lại.');
-    expect(screen.queryByText(/^Tạo hộp /)).not.toBeOnTheScreen();
-  });
-
-  it('tham số mảng lấy phần tử đầu', async () => {
-    await renderWithProviders(<CreateFormPlaceholder type={['memory', 'goal']} />);
-    expect(screen.getByText('Tạo hộp Kỷ niệm')).toBeOnTheScreen();
   });
 });

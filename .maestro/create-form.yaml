@@ -1,0 +1,98 @@
+# F4: Tạo hộp. Màn trống -> Tạo hộp -> chọn Mục tiêu -> Tiếp tục -> bấm Xem trước khi trống thấy các câu lỗi
+# -> nhập nội dung + câu hỏi -> chọn thời điểm "1 tuần" -> Xem trước thấy nội dung -> Sửa còn dữ liệu
+# -> thoát thấy hộp thoại "Bỏ hộp đang soạn?" -> Bỏ -> về Màn hình Chính.
+# Bàn phím tự viết hoa một số chữ nên kiểm bằng biểu thức chính quy.
+# Dữ liệu nhập dùng chữ không dấu (inputText không gõ được tiếng Việt có dấu trên Android); câu chữ giao diện kiểm có dấu.
+# Không đụng bộ chọn ảnh và bộ chọn ngày giờ của hệ điều hành (chỉ dùng chọn nhanh).
+appId: host.exp.exponent
+---
+- clearState
+- launchApp
+- openLink: exp://10.0.2.2:8081
+- runFlow: subflows/reset-to-home.yaml
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 90000
+- tapOn: "Tạo hộp"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000
+- tapOn: "Đặt mục tiêu và theo dõi kết quả"
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Tạo hộp Mục tiêu"
+    timeout: 10000
+- assertVisible: "Nội dung"
+- assertVisible: "Chưa chọn"
+
+# Biểu mẫu trống: Xem trước hiện đủ các câu lỗi, không sang màn Xem trước.
+- tapOn: "Xem trước"
+- assertVisible: "Hãy viết gì đó cho tương lai"
+- assertVisible: "Hãy đặt một câu hỏi cho bản thân trong tương lai"
+- assertVisible: "Hãy chọn thời điểm mở"
+- assertVisible: "Tạo hộp Mục tiêu"
+
+# Nhập nội dung và câu hỏi: lỗi tương ứng biến mất.
+- tapOn: "Viết cho chính bạn trong tương lai..."
+- inputText: "Gui ban cua mot nam sau"
+- assertNotVisible: "Hãy viết gì đó cho tương lai"
+- assertVisible: "23/2000"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Bạn đã đạt được mục tiêu chưa?"
+- tapOn: "Bạn đã đạt được mục tiêu chưa?"
+- inputText: "Ban da chay duoc 10 km chua"
+- hideKeyboard
+- assertNotVisible: "Hãy đặt một câu hỏi cho bản thân trong tương lai"
+
+# Dòng "mở sau 7 ngày" dùng dấu cách không ngắt nên khớp bằng dấu chấm.
+# Chọn nhanh "1 tuần" trong tấm chọn thời điểm.
+- tapOn: "Chưa chọn"
+- extendedWaitUntil:
+    visible: "1 tuần"
+    timeout: 10000
+- tapOn: "1 tuần"
+- assertVisible: "Xong"
+- tapOn: "Xong"
+- extendedWaitUntil:
+    visible: ".*mở.sau.7.ngày.*"
+    timeout: 10000
+- assertNotVisible: "Hãy chọn thời điểm mở"
+
+# Xem trước: thấy nội dung, câu hỏi, lời nhắc.
+- tapOn: "Xem trước"
+- extendedWaitUntil:
+    visible: "Hộp Mục tiêu"
+    timeout: 10000
+- assertVisible: "Gui ban.*sau"
+- assertVisible: "Ban da chay.*chua"
+- assertVisible: "Khi mở hộp: Có / Không"
+- assertVisible: "Sau khi khóa, bạn không thể xem, sửa hay xóa cho đến .*"
+- assertVisible: "Khóa hộp"
+
+# Sửa: về biểu mẫu, dữ liệu còn nguyên.
+- tapOn: "Sửa"
+- extendedWaitUntil:
+    visible: "Tạo hộp Mục tiêu"
+    timeout: 10000
+- assertVisible: "Gui ban.*sau"
+- assertVisible: "Ban da chay.*chua"
+- assertVisible: ".*mở.sau.7.ngày.*"
+
+# Thoát khi đã có dữ liệu: "Ở lại" giữ nguyên, "Bỏ" về Màn hình Chính.
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Bỏ hộp đang soạn?"
+    timeout: 10000
+- assertVisible: "Nội dung bạn đã nhập sẽ bị mất."
+- tapOn: "Ở lại"
+- assertNotVisible: "Bỏ hộp đang soạn?"
+- assertVisible: "Gui ban.*sau"
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Bỏ hộp đang soạn?"
+    timeout: 10000
+- tapOn: "Bỏ"
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 15000

@@ -1,9 +1,9 @@
 import { useLocalSearchParams } from 'expo-router';
 
-import { CreateFormPlaceholder } from '@/features/create/create-form-placeholder';
+import { CreateFormScreen } from '@/features/create/create-form-screen';
 
-// MÀN GIỮ CHỖ: Tạo hộp (F4). Tham số `type` do F3 truyền sang.
+// F4: biểu mẫu tạo hộp. Tham số `type` do F3 truyền sang (có thể sai nên màn hình tự kiểm tra).
 export default function CreateFormRoute() {
   const { type } = useLocalSearchParams<'/create/form'>();
-  return <CreateFormPlaceholder type={type} />;
+  return <CreateFormScreen type={type} />;
 }
