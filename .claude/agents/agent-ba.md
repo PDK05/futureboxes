@@ -43,16 +43,16 @@ Tạo và duy trì các tài liệu cũng như cung cấp thông tin cần thi�
    - Ràng buộc và Giả định
    - Bảng quan hệ giữa các tính năng, dependencies, ưu tiên
 
-   **Activity Diagrams**
-   - Lưu mỗi diagram vào 1 file trong thư mục design/flows, 
+   **Activity Diagrams** (bước Design 2.1)
+   - Mỗi flow 1 file: `design/flows/<Fxx>-<ten-ngan>.md`, có mục lục trong `design/flows/README.md`
    - Tạo sơ đồ hoạt động bằng Mermaid
    - Tập trung vào workflow người dùng với decision points, parallel processes
-   - Lưu ý edge cases, handle errors, phân quyền
+   - Lưu ý edge cases, handle errors (app offline, không có quyền notification, hết dung lượng, v.v.)
    
 
-   **Thiết kế Database**
-   - Lưu vào file schema.md trong thư mục design/database
-   - Entity-Relationship Diagrams (ERD) bằng Mermaid
+   **Thiết kế Database** (bước Design 2.5, làm sau khi flows và screens đã duyệt)
+   - Lưu vào file `design/ERD.md`
+   - Entity-Relationship Diagrams (ERD) bằng Mermaid `erDiagram`, cho SQLite (expo-sqlite)
    - Table schemas: tên field, data types, constraints, relationships
    - Chiến lược indexing cho hiệu suất
    - Migration và versioning

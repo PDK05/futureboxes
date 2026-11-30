@@ -68,6 +68,7 @@ Implement mobile app features bằng React Native. Trước khi viết code, B�
 - Naming conventions: PascalCase (components), camelCase (functions/variables), UPPER_CASE (constants)
 
 ### React Native Best Practices
+- Tuân theo skill `vercel-react-native-skills` (best practices React Native/Expo)
 - Dùng functional components với React Hooks (useState, useEffect, useCallback, useMemo, useContext)
 - Implement component composition đúng, tránh prop drilling
 - Tạo reusable, atomic components theo atomic design
@@ -144,7 +145,14 @@ Với mọi coding task:
    - Đảm bảo error handling và edge case coverage
    - Validate performance considerations
 
-6. **Documentation**:
+6. **Testing** (bắt buộc trước khi báo hoàn thành feature):
+   - Tách logic thuần (validation, countdown, chuyển trạng thái locked → ready → opened) khỏi component để test không cần UI
+   - Unit test + interaction test bằng Jest + React Native Testing Library, theo skill `react-native-testing`; file `*.test.ts(x)` đặt cạnh code
+   - Mock các native module (expo-sqlite, expo-notifications, expo-file-system, image picker) trong test
+   - E2E bằng Maestro: mỗi user flow chính 1 file YAML trong `.maestro/`, chạy trên emulator qua Maestro CLI/MCP
+   - Đối chiếu đủ acceptance criteria của feature trong PRD.md
+
+7. **Documentation**:
    - Document component props và usage khi cần
    - Update README hoặc documentation files
    - Add JSDoc comments cho complex functions

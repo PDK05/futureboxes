@@ -1,0 +1,42 @@
+# Project Status — FutureBoxes
+
+## 0. Setup
+- [x] MCP context7 (user scope)
+- [x] MCP maestro (`.mcp.json`)
+- [x] MCP stitch (`.mcp.json`, key từ `STITCH_API_KEY`): kết nối OK
+- [x] MCP Expo (plugin): đã đăng nhập, kết nối OK
+- [x] Skills: vercel-react-native-skills, react-native-testing, ui-ux-pro-max (`.claude/skills/`), Expo (plugin `expo@claude-plugins-official`)
+- [x] Tools: Node 26, Maestro CLI 2.12.1, adb, emulator `FutureBoxes_Pixel7`, Expo Go
+- [x] Scaffold Expo SDK 58 + TypeScript; app chạy được trên emulator và điện thoại thật (Expo Go qua Wi‑Fi)
+- [x] Thư viện: expo-sqlite, expo-notifications, expo-image-picker, expo-file-system, expo-haptics, Reanimated (có sẵn); jest-expo + RNTL
+- [x] Jest smoke test pass
+- [x] Maestro smoke test (`.maestro/smoke.yaml`) pass 2 lần liên tiếp trên `FutureBoxes_Pixel7` (dùng `stopApp: false` để tránh lỗi "device offline", issue #3451)
+- [x] Cập nhật mục "Lệnh thường dùng" trong CLAUDE.md
+
+## 1. Requirement
+- [x] PRD.md
+
+## 2. Design
+- [x] 2.1 Activity flows (`design/flows/`, 13 tệp) — PRD cập nhật v1.1 + dịch sang tiếng Việt (2026-11-29)
+- [x] 2.2 Screen descriptions (`design/screens/`, 19 màn hình/lớp phủ + README) — duyệt 2026-11-29
+- [x] 2.3 Thiết kế Google Stitch (`design/design-rules.md`, `design/stitch/`): phong cách "Đêm sao thư thả" (tối), project `1310149186276119722`, 36 ảnh / 19 màn hình, câu chữ mới đã duyệt — duyệt 2026-11-30
+- [x] 2.4 Skill UI `futureboxes-ui` (`.claude/skills/futureboxes-ui/`, SKILL.md + 6 tệp tham chiếu) — duyệt 2026-11-30
+- [x] 2.5 ERD (`design/ERD.md`; SQL + kiểm thử `node design/erd/test.mjs`, 46/46 đạt) — duyệt 2026-11-30
+
+## 3. Implement + Test
+| Feature | Code | Unit/Interaction | E2E (Maestro) | Duyệt |
+|---------|------|------------------|---------------|-------|
+| F1 Local Data Storage | ☐ | ☐ | – | ☐ |
+| F2 Home Screen | ☐ | ☐ | ☐ | ☐ |
+| F3 Capsule Type Selection | ☐ | ☐ | ☐ | ☐ |
+| F4 Create Capsule | ☐ | ☐ | ☐ | ☐ |
+| F5 Lock Capsule | ☐ | ☐ | ☐ | ☐ |
+| F6 Capsule Timer | ☐ | ☐ | ☐ | ☐ |
+| F7 Push Notification | ☐ | ☐ | ☐ | ☐ |
+| F8 Open Capsule | ☐ | ☐ | ☐ | ☐ |
+| F9 Reflection Response | ☐ | ☐ | ☐ | ☐ |
+| F10 Celebration Effects | ☐ | ☐ | ☐ | ☐ |
+| F11 Archive/History | ☐ | ☐ | ☐ | ☐ |
+| F12 Delete Opened Capsule | ☐ | ☐ | ☐ | ☐ |
+| F13 Onboarding | ☐ | ☐ | ☐ | ☐ |
+| F14 Empty States | ☐ | ☐ | ☐ | ☐ |
