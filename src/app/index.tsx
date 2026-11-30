@@ -1,18 +1,3 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { HomeScreen } from '@/features/home/home-screen';
 
-// Tạm thời: màn hình Chính thật làm ở F2.
-export default function Index() {
-  return (
-    <View style={styles.container}>
-      <Text>Dữ liệu đã sẵn sàng</Text>
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default HomeScreen;

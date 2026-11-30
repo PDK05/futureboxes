@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
+    "@expo-google-fonts/be-vietnam-pro": "^0.4.1",
     "@expo/ui": "~58.0.29",
+    "@expo/vector-icons": "^15.0.2",
     "expo": "~58.0.26",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
@@ -14,6 +16,7 @@
     "expo-haptics": "~58.0.8",
     "expo-image": "~58.0.18",
     "expo-image-picker": "~58.0.10",
+    "expo-linear-gradient": "~58.0.4",
     "expo-linking": "~58.0.17",
     "expo-notifications": "~58.1.9",
     "expo-router": "~58.0.32",
@@ -52,7 +55,7 @@
     "lint": "expo lint",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:e2e": "maestro test .maestro"
+    "test:e2e": "powershell -ExecutionPolicy Bypass -File scripts/e2e.ps1"
   },
   "private": true,
   "jest": {
@@ -63,6 +66,10 @@
     "testPathIgnorePatterns": [
       "/node_modules/",
       "<rootDir>/design/"
+    ],
+    "resolver": "react-native-reanimated/jest/resolver",
+    "setupFilesAfterEnv": [
+      "<rootDir>/test/setup.ts"
     ]
   }
 }

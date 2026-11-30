@@ -1,4 +1,5 @@
-# Smoke test: mở app qua Expo Go trên Android emulator và kiểm tra màn hình đầu (chữ "Dữ liệu đã sẵn sàng" của src/app/index.tsx, hiện sau khi lớp dữ liệu khởi động xong).
+# Smoke test: mở app qua Expo Go trên Android emulator và kiểm tra Màn hình Chính hiện ra
+# (tiêu đề "FutureBoxes" + nút "Lưu trữ"), tức là lớp dữ liệu đã khởi động xong và qua được màn hình khởi động.
 # Chạy dev server trước (npx expo start), rồi: maestro test .maestro/smoke.yaml
 # stopApp: false — tránh lỗi "device offline" chập chờn của Maestro khi force-stop
 # (https://github.com/mobile-dev-inc/Maestro/issues/3451)
@@ -7,7 +8,12 @@ appId: host.exp.exponent
 - launchApp:
     stopApp: false
 - openLink: exp://10.0.2.2:8081
+# Chờ tới khi thấy tấm giới thiệu của Expo Go (Continue) hoặc chính app (Lưu trữ), rồi đóng tấm giới thiệu nếu có.
 - extendedWaitUntil:
-    visible: "Dữ liệu đã sẵn sàng"
+    visible: "Continue|Lưu trữ|Quay lại"
+    timeout: 90000
+- runFlow: subflows/reset-to-home.yaml
+- extendedWaitUntil:
+    visible: "Lưu trữ"
     timeout: 60000
-- assertVisible: "Dữ liệu đã sẵn sàng"
+- assertVisible: "FutureBoxes"

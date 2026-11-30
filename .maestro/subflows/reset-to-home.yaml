@@ -1,0 +1,24 @@
+# Sau clearState, Expo Go hiện tấm giới thiệu "developer menu" (nút Continue) che màn hình app;
+# bấm Continue sẽ mở tiếp menu công cụ, nên phải đóng bằng nút Back của Android.
+# Đóng nếu có; không làm gì nếu không có.
+# Ngoài ra nếu flow trước để app ở một màn giữ chỗ (có nút "Quay lại") thì quay về Màn hình Chính,
+# vì openLink cùng URL không đặt lại route của Expo Go.
+appId: host.exp.exponent
+---
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+      - extendedWaitUntil:
+          visible: "Open DevTools"
+          timeout: 10000
+      - back
+      - extendedWaitUntil:
+          notVisible: "Open DevTools"
+          timeout: 10000
+- runFlow:
+    when:
+      visible: "Quay lại"
+    commands:
+      - tapOn: "Quay lại"

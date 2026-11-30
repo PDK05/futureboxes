@@ -1,0 +1,21 @@
+# F2 AC 2.8: nút "Lưu trữ" ở thanh tiêu đề dẫn tới màn Lưu trữ (đang là màn giữ chỗ, sẽ làm ở F11).
+appId: host.exp.exponent
+---
+- launchApp:
+    stopApp: false
+- openLink: exp://10.0.2.2:8081
+# Chờ tới khi thấy tấm giới thiệu của Expo Go (Continue) hoặc chính app (Lưu trữ), rồi đóng tấm giới thiệu nếu có.
+- extendedWaitUntil:
+    visible: "Continue|Lưu trữ|Quay lại"
+    timeout: 90000
+- runFlow: subflows/reset-to-home.yaml
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 60000
+# Nút nổi bánh răng của Expo Go che phần chữ của "Lưu trữ" nên chạm vào biểu tượng (bên trái chữ), không chạm giữa nút.
+- tapOn:
+    point: "78%,9%"
+- extendedWaitUntil:
+    visible: "Màn hình này đang được xây dựng."
+    timeout: 10000
+- assertVisible: "Quay lại"

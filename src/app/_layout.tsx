@@ -1,17 +1,35 @@
+import { BeVietnamPro_400Regular } from '@expo-google-fonts/be-vietnam-pro/400Regular';
+import { BeVietnamPro_600SemiBold } from '@expo-google-fonts/be-vietnam-pro/600SemiBold';
+import { BeVietnamPro_700Bold } from '@expo-google-fonts/be-vietnam-pro/700Bold';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import * as SystemUI from 'expo-system-ui';
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
+import { AppText } from '@/components/app-text';
+import { Button } from '@/components/button';
 import { SchemaTooNewError } from '@/data/migrations';
 import { initDataLayer } from '@/data/init';
+import { vi } from '@/i18n/vi';
+import { darkTheme, space } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
+// Nền gốc cùng màu chủ đề để không nháy trắng khi chuyển màn hình.
+SystemUI.setBackgroundColorAsync(darkTheme.color.bg.base).catch(() => {});
 
 type LaunchState = 'loading' | 'ready' | 'error' | 'schemaTooNew';
 
-// Tạm thời: màn chờ/lỗi khởi động đơn giản, giao diện thật làm ở bước UI (screen `launch`).
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    BeVietnamPro_400Regular,
+    BeVietnamPro_600SemiBold,
+    BeVietnamPro_700Bold,
+  });
+  const fontsSettled = fontsLoaded || fontError !== null;
+
   const [state, setState] = useState<LaunchState>('loading');
 
   const start = useCallback(() => {
@@ -29,37 +47,59 @@ export default function RootLayout() {
     start();
   }, [start]);
 
+  // Giữ màn hình khởi động (splash) tới khi phông và dữ liệu đều có kết quả.
   useEffect(() => {
-    if (state !== 'loading') void SplashScreen.hideAsync();
-  }, [state]);
+    if (fontsSettled && state !== 'loading') void SplashScreen.hideAsync();
+  }, [fontsSettled, state]);
 
-  if (state === 'ready') return <Stack />;
+  // Phông lỗi vẫn chạy app bằng phông hệ thống thay vì kẹt ở splash.
+  if (!fontsSettled) return null;
+
+  if (state === 'ready') {
+    return (
+      <>
+        <StatusBar style="light" />
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            animation: 'slide_from_right',
+            contentStyle: { backgroundColor: darkTheme.color.bg.base },
+          }}
+        />
+      </>
+    );
+  }
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>FutureBoxes</Text>
+      <StatusBar style="light" />
+      <AppText variant="title">{vi.appName}</AppText>
       {state === 'loading' && (
         <>
-          <ActivityIndicator />
-          <Text>Đang chuẩn bị dữ liệu...</Text>
+          <ActivityIndicator color={darkTheme.color.accent.main} />
+          <AppText variant="body" color="secondary">
+            {vi.launch.preparing}
+          </AppText>
         </>
       )}
       {state === 'schemaTooNew' && (
-        <Text style={styles.message}>
-          Dữ liệu trên máy mới hơn phiên bản ứng dụng này. Hãy cập nhật ứng dụng để tiếp tục.
-        </Text>
+        <AppText variant="body" color="secondary" style={styles.message}>
+          {vi.launch.schemaTooNew}
+        </AppText>
       )}
       {state === 'error' && (
         <>
-          <Text style={styles.heading}>Không thể tải dữ liệu</Text>
-          <Text style={styles.message}>Dữ liệu của bạn vẫn được giữ nguyên. Hãy thử lại.</Text>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Thử lại tải dữ liệu"
+          <AppText variant="heading" accessibilityRole="alert">
+            {vi.launch.errorTitle}
+          </AppText>
+          <AppText variant="body" color="secondary" style={styles.message}>
+            {vi.launch.errorMessage}
+          </AppText>
+          <Button
+            label={vi.launch.retry}
+            accessibilityLabel={vi.launch.retryA11y}
             onPress={retry}
-            style={styles.button}>
-            <Text>Thử lại</Text>
-          </Pressable>
+          />
         </>
       )}
     </View>
@@ -67,9 +107,13 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, padding: 24 },
-  title: { fontSize: 24, fontWeight: '600' },
-  heading: { fontSize: 18, fontWeight: '600' },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: space[3],
+    padding: space[6],
+    backgroundColor: darkTheme.color.bg.base,
+  },
   message: { textAlign: 'center' },
-  button: { paddingHorizontal: 20, paddingVertical: 10, borderWidth: 1, borderRadius: 8 },
 });

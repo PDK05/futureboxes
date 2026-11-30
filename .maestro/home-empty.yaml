@@ -1,0 +1,23 @@
+# F2/F14: Màn hình Chính khi chưa có hộp nào -> trạng thái trống; nút "Tạo hộp" dẫn tới màn chọn loại (đang là màn giữ chỗ).
+# clearState xóa dữ liệu Expo Go (gồm DB SQLite của app) để bảo đảm trạng thái trống.
+# GIỚI HẠN: chưa tạo được hộp qua UI (F4/F5 chưa có) nên chưa có flow cho lưới hộp/đếm ngược/chạm thẻ;
+# các phần đó được kiểm bằng Jest + DB thật (src/features/home/*.test.tsx). Bổ sung khi F5 xong.
+appId: host.exp.exponent
+---
+- clearState
+- launchApp
+- openLink: exp://10.0.2.2:8081
+# Chờ tới khi thấy tấm giới thiệu của Expo Go (Continue) hoặc chính app (Lưu trữ), rồi đóng tấm giới thiệu nếu có.
+- extendedWaitUntil:
+    visible: "Continue|Lưu trữ|Quay lại"
+    timeout: 90000
+- runFlow: subflows/reset-to-home.yaml
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 90000
+- assertVisible: "Viết một lời nhắn cho chính bạn trong tương lai."
+- assertVisible: "Lưu trữ"
+- tapOn: "Tạo hộp"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000

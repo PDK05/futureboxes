@@ -137,7 +137,7 @@ Khung tham chiếu 390 x 844 pt (kiểm tra thêm 360 x 800 và 320 x 568). Ở 
 | `elevation.0` | Phẳng (nền) | Không viền |
 | `elevation.1` | Thẻ thường | `bg.surface` + viền 1 pt `border.subtle` |
 | `elevation.2` | Tấm, hộp thoại | `bg.raised` + viền 1 pt `border.subtle`; không bóng |
-| `glow.ready` | Thẻ hộp `ready` | Viền 1,5 pt `accent` ở 70% + nền thẻ gradient dọc (đỉnh `rgba(255,200,87,0.12)` về `bg.surface`). iOS: thêm bóng `shadowColor #FFC857, opacity 0.25, radius 16, offset 0`. **Android không có bóng màu**: chỉ dựa vào viền + gradient; không dùng `elevation` để giả vầng sáng |
+| `glow.ready` | Thẻ hộp `ready` | Viền 1,5 pt `accent` ở 70% + nền thẻ gradient dọc (đỉnh `rgba(255,200,87,0.28)` về `bg.surface`). iOS: thêm bóng `shadowColor #FFC857, opacity 0.25, radius 16, offset 0`. **Android không có bóng màu**: chỉ dựa vào viền + gradient; không dùng `elevation` để giả vầng sáng | (cập nhật 2026-11-30 theo duyệt F2: đỉnh gradient từ 0,12 lên 0,28 cho rõ hơn)
 | `glow.fab` | Nút nổi (+) | Như `glow.ready`, cường độ 0,35; Android thêm vòng tròn gradient tĩnh nằm sau nút |
 | `glow.type` | Hình hộp ở màn Mở/Khóa | Vòng tròn gradient xuyên tâm màu `type.<loại>.glow` nằm sau hình hộp |
 

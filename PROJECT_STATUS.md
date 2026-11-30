@@ -27,7 +27,7 @@
 | Feature | Code | Unit/Interaction | E2E (Maestro) | Duyệt |
 |---------|------|------------------|---------------|-------|
 | F1 Local Data Storage | ✅ | ✅ (144 test) | – (smoke Maestro pass) | ✅ 2026-11-30 |
-| F2 Home Screen | ☐ | ☐ | ☐ | ☐ |
+| F2 Home Screen | ✅ | ✅ (206 test) | ✅ (3 flow) | ✅ 2026-11-30 |
 | F3 Capsule Type Selection | ☐ | ☐ | ☐ | ☐ |
 | F4 Create Capsule | ☐ | ☐ | ☐ | ☐ |
 | F5 Lock Capsule | ☐ | ☐ | ☐ | ☐ |
@@ -40,3 +40,8 @@
 | F12 Delete Opened Capsule | ☐ | ☐ | ☐ | ☐ |
 | F13 Onboarding | ☐ | ☐ | ☐ | ☐ |
 | F14 Empty States | ☐ | ☐ | ☐ | ☐ |
+
+## Việc để sau
+- F2: tải lại ngầm (không nháy khung chờ) khi chạm hộp không còn tồn tại; nâng Toast thành thành phần dùng chung + ghi vào skill `futureboxes-ui` (cân nhắc ở F11/F12).
+- E2E cho lưới, đếm ngược, chạm thẻ ở Màn hình Chính: bổ sung sau khi xong F5 (có hộp để tạo).
+- `npx expo-doctor`: 8 gói lệch bản vá so với SDK; cân nhắc `npx expo install --fix`.

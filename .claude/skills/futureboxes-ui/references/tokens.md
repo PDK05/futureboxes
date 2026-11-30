@@ -109,7 +109,7 @@ Khung tham chiếu 390x844 pt; kiểm tra thêm 360x800 và 320x568. Thẻ hộp
 | `elevation.0` | Phẳng, không viền |
 | `elevation.1` | `bg.surface` + viền 1 pt `border.subtle` |
 | `elevation.2` | `bg.raised` + viền 1 pt `border.subtle`, không bóng |
-| `glow.ready` | Viền 1,5 pt `accent` ở 70% + nền thẻ gradient dọc (đỉnh `rgba(255,200,87,0.12)` về `bg.surface`). iOS thêm `shadowColor #FFC857, shadowOpacity 0.25, shadowRadius 16, shadowOffset {0,0}`. **Android không có bóng màu**: chỉ viền + gradient; không dùng `elevation` |
+| `glow.ready` | Viền 1,5 pt `accent` ở 70% + nền thẻ gradient dọc (đỉnh `rgba(255,200,87,0.28)` về `bg.surface`). iOS thêm `shadowColor #FFC857, shadowOpacity 0.25, shadowRadius 16, shadowOffset {0,0}`. **Android không có bóng màu**: chỉ viền + gradient; không dùng `elevation` | (cập nhật 2026-11-30 theo duyệt F2: đỉnh gradient từ 0,12 lên 0,28)
 | `glow.fab` | Như `glow.ready` cường độ 0,35; Android thêm một vòng tròn `LinearGradient`/xuyên tâm tĩnh nằm sau nút |
 | `glow.type` | Vòng tròn gradient màu `type.<loại>.glow` sau hình hộp ở màn Mở/Khóa |
 
@@ -250,7 +250,7 @@ export const darkTheme: Theme = {
   glow: {
     ready: {
       borderColor: 'rgba(255,200,87,0.70)',
-      gradientTop: 'rgba(255,200,87,0.12)',
+      gradientTop: 'rgba(255,200,87,0.28)',
       // Chỉ iOS dùng; Android bỏ qua shadowColor nên không bao giờ thêm `elevation`.
       ios: { shadowColor: '#FFC857', shadowOpacity: 0.25, shadowRadius: 16, shadowOffset: { width: 0, height: 0 } },
     },

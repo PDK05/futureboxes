@@ -81,7 +81,7 @@ npx jest -t "tên test"         # chạy 1 test theo tên
 npx tsc --noEmit               # typecheck
 npx expo lint                  # lint
 npx expo-doctor                # kiểm tra cấu hình/dependency
-npm run test:e2e               # Maestro: chạy toàn bộ .maestro/ (cần dev server + emulator)
+npm run test:e2e               # Maestro qua scripts/e2e.ps1 (UTF-8, file tạm sang D:, tự dọn apk); cần dev server + emulator
 ```
 
 - Emulator dùng cho dự án: **`FutureBoxes_Pixel7`** (Pixel 7, Android 36). Mở bằng `emulator -avd FutureBoxes_Pixel7`.
