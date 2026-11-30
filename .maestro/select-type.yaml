@@ -1,0 +1,55 @@
+# F3: Màn hình Chính trống -> "Tạo hộp" -> Chọn loại hộp (nút "Tiếp tục" vô hiệu) -> chọn một loại -> "Tiếp tục" -> màn F4 giữ chỗ hiện đúng loại.
+# Sau đó quay lại: màn chọn loại vẫn giữ lựa chọn (E2). Đóng (x) về Màn hình Chính.
+appId: host.exp.exponent
+---
+- clearState
+- launchApp
+- openLink: exp://10.0.2.2:8081
+- runFlow: subflows/reset-to-home.yaml
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 90000
+- tapOn: "Tạo hộp"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000
+- assertVisible: "Hộp này dành cho điều gì?"
+- assertVisible: "Ghi lại cảm xúc, suy nghĩ hiện tại"
+- assertVisible: "Đặt mục tiêu và theo dõi kết quả"
+- assertVisible: "Lưu giữ khoảnh khắc đáng nhớ"
+- assertVisible: "Ghi nhận quyết định quan trọng để đánh giá sau"
+# Chưa chọn: "Tiếp tục" bị vô hiệu, chạm không điều hướng.
+- assertVisible:
+    text: "Tiếp tục"
+    enabled: false
+- tapOn: "Tiếp tục"
+- assertVisible: "Chọn loại hộp"
+# Chọn một loại: nút bật.
+- tapOn: "Đặt mục tiêu và theo dõi kết quả"
+- assertVisible:
+    text: "Tiếp tục"
+    enabled: true
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Tạo hộp Mục tiêu"
+    timeout: 10000
+# Quay lại từ F4: màn chọn loại giữ lựa chọn (nút "Tiếp tục" vẫn bật).
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000
+- assertVisible:
+    text: "Tiếp tục"
+    enabled: true
+# Đổi loại rồi sang F4: thấy loại mới.
+- tapOn: "Lưu giữ khoảnh khắc đáng nhớ"
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Tạo hộp Kỷ niệm"
+    timeout: 10000
+- tapOn: "Quay lại"
+# Đóng (x) về Màn hình Chính.
+- tapOn: "Đóng"
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 10000

@@ -64,8 +64,10 @@ export default function RootLayout() {
             headerShown: false,
             animation: 'slide_from_right',
             contentStyle: { backgroundColor: darkTheme.color.bg.base },
-          }}
-        />
+          }}>
+          {/* F3: hiện từ dưới lên như tấm phủ (select-type.md mục 4). */}
+          <Stack.Screen name="create/type" options={{ animation: 'slide_from_bottom' }} />
+        </Stack>
       </>
     );
   }

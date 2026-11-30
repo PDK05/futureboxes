@@ -5,6 +5,10 @@
 # vì openLink cùng URL không đặt lại route của Expo Go.
 appId: host.exp.exponent
 ---
+# Chờ tới khi thấy tấm giới thiệu của Expo Go (Continue) hoặc app (Lưu trữ, Quay lại, Đóng), bất kể trạng thái khởi đầu.
+- extendedWaitUntil:
+    visible: "Continue|Lưu trữ|Quay lại|Đóng"
+    timeout: 90000
 - runFlow:
     when:
       visible: "Continue"
@@ -22,3 +26,12 @@ appId: host.exp.exponent
       visible: "Quay lại"
     commands:
       - tapOn: "Quay lại"
+- runFlow:
+    when:
+      visible: "Đóng"
+    commands:
+      - tapOn: "Đóng"
+# Sau khi đóng/quay lại, chờ tới Màn Chính.
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 30000

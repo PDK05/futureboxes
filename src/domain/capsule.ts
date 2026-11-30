@@ -7,6 +7,11 @@ export type Rating = 1 | 2 | 3 | 4 | 5;
 
 export const CAPSULE_TYPES: readonly CapsuleType[] = ['emotion', 'goal', 'memory', 'decision'];
 
+/** Kiểm tra giá trị bất kỳ (vd. tham số route) có phải loại hộp hợp lệ không. */
+export function isCapsuleType(value: unknown): value is CapsuleType {
+  return typeof value === 'string' && (CAPSULE_TYPES as readonly string[]).includes(value);
+}
+
 export interface CapsulePhoto {
   id: number;
   capsuleId: string;

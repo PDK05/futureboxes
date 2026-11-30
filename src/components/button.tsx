@@ -14,6 +14,7 @@ type Props = {
   disabled?: boolean;
   icon?: IconName;
   accessibilityLabel?: string;
+  accessibilityHint?: string;
 };
 
 /** Nút theo components.md mục 3 (biến thể primary, secondary, text; danger làm khi cần). */
@@ -25,6 +26,7 @@ export function Button({
   disabled = false,
   icon,
   accessibilityLabel,
+  accessibilityHint,
 }: Props) {
   const theme = useTheme();
   const [pressed, setPressed] = useState(false);
@@ -37,6 +39,7 @@ export function Button({
     <PressableScale
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: inactive, busy: loading }}
       disabled={inactive}
       onPress={onPress}

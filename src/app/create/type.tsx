@@ -1,6 +1,5 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { SelectTypeScreen } from '@/features/create/select-type-screen';
 
-// MÀN GIỮ CHỖ: Chọn loại hộp sẽ làm ở F3.
-export default function SelectTypePlaceholder() {
-  return <PlaceholderScreen title="Chọn loại hộp" />;
+export default function SelectTypeRoute() {
+  return <SelectTypeScreen />;
 }

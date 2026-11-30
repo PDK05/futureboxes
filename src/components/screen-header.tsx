@@ -12,7 +12,8 @@ export const HEADER_HEIGHT = 56;
 
 type Props =
   | { variant: 'root'; title: string; trailing?: ReactNode }
-  | { variant: 'back'; title: string; onBack: () => void; trailing?: ReactNode };
+  | { variant: 'back'; title: string; onBack: () => void; trailing?: ReactNode }
+  | { variant: 'close'; title: string; onClose: () => void; trailing?: ReactNode };
 
 export function ScreenHeader(props: Props) {
   const insets = useSafeAreaInsets();
@@ -28,6 +29,16 @@ export function ScreenHeader(props: Props) {
             hitSlop={4}
             style={styles.back}>
             <Ionicons name="chevron-back" size={24} color={theme.color.text.primary} importantForAccessibility="no" />
+          </PressableScale>
+        ) : null}
+        {props.variant === 'close' ? (
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityLabel={vi.common.close}
+            onPress={props.onClose}
+            hitSlop={4}
+            style={styles.back}>
+            <Ionicons name="close" size={24} color={theme.color.text.primary} importantForAccessibility="no" />
           </PressableScale>
         ) : null}
         <AppText

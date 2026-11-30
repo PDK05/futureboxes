@@ -37,6 +37,26 @@ export const vi = {
   },
   common: {
     back: 'Quay lại',
+    close: 'Đóng',
+  },
+  selectType: {
+    title: 'Chọn loại hộp',
+    subtitle: 'Hộp này dành cho điều gì?',
+    continue: 'Tiếp tục',
+    chooseHint: 'Hãy chọn một loại hộp',
+    selected: 'Đã chọn',
+    notSelected: 'Chưa chọn',
+    types: {
+      emotion: { description: 'Ghi lại cảm xúc, suy nghĩ hiện tại', reflection: 'Tự đánh giá: Có / Không', reflectionSpoken: 'Tự đánh giá: Có hoặc Không' },
+      goal: { description: 'Đặt mục tiêu và theo dõi kết quả', reflection: 'Tự đánh giá: Có / Không', reflectionSpoken: 'Tự đánh giá: Có hoặc Không' },
+      memory: { description: 'Lưu giữ khoảnh khắc đáng nhớ', reflection: 'Không có câu hỏi tự đánh giá', reflectionSpoken: 'Không có câu hỏi tự đánh giá' },
+      decision: { description: 'Ghi nhận quyết định quan trọng để đánh giá sau', reflection: 'Tự đánh giá: chấm điểm 1–5', reflectionSpoken: 'Tự đánh giá: chấm điểm từ 1 đến 5' },
+    },
+  },
+  // Màn giữ chỗ F4 (tạm, tới khi làm F4).
+  createForm: {
+    placeholderTitle: (type: string) => `Tạo hộp ${type}`,
+    invalidType: 'Loại hộp không hợp lệ. Hãy quay lại và chọn lại.',
   },
   // Màn giữ chỗ tạm cho route chưa làm (không thuộc copy.md, chỉ dùng tới khi F3/F8/F11 xong).
   placeholder: {

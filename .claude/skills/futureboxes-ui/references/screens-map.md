@@ -14,7 +14,7 @@ Kiểu trình bày đề xuất: `stack` (thường), `modal` (phủ toàn màn 
 | 2 | Giới thiệu (4 trang) | `onboarding.md` | `onboarding-1..4.png` | trang 1 `3b14e30f41f2456eb2b4da50fd21db11`, trang 2 `8717d5f213a04f8a9c3cac368f2eced0`, trang 3 `f40d1392bbea48cc94a7870b666c255a`, trang 4 `553a17a8ee6243e28e4f887d8611f9e7` | `src/app/onboarding.tsx` | stack, không cho quay lại |
 | 3 | Chính | `home.md` | `home.png`; `home-empty.png` | `ae55d40caad949a6b94697d1a170f623`; `12d4047959ee48e79b776ef16587eb30` | `src/app/index.tsx` | gốc |
 | 4 | Tấm hộp đang khóa | `locked-capsule-sheet.md` | `locked-capsule-sheet.png`; `-ready.png` | `d76f2b38c86a45abb0f424d5f6e0f1e4`; `33f9ef26635343c5b79aac8d15a144ca` | `src/app/capsule/[id]/locked.tsx` | sheet |
-| 5 | Chọn loại hộp | `select-type.md` | `select-type.png`; `-selected.png` | `30562b332f2c4832b1322ac8dff03dd4`; `813f70c6ae414253952529348381cc94` | `src/app/create/type.tsx` | stack |
+| 5 | Chọn loại hộp | `select-type.md` | `select-type.png`; `-selected.png` | `30562b332f2c4832b1322ac8dff03dd4`; `813f70c6ae414253952529348381cc94` | `src/app/create/type.tsx` | stack, trượt từ dưới lên (`slide_from_bottom`), nút Đóng (x) |
 | 6 | Tạo hộp | `create-capsule.md` | `create-capsule.png`; `-error.png` | `40a6d6515fe741edaf34e74e5ef42f58`; `422bb429ff5c4e11bef524de7ffb69e7` | `src/app/create/form.tsx` | stack |
 | 7 | Chọn thời điểm mở | `unlock-time-picker.md` | `unlock-time-picker.png`; `-custom.png` | `cdfdb3ac33814499b5eaf46a3fd99762`; `f334a261a5ea48788590f118efae78ad` | `src/app/create/unlock-time.tsx` | sheet |
 | 8 | Xem trước | `preview-capsule.md` | `preview-capsule.png` | `cfee117a888f4f08be5ae7fb04159e7d` | `src/app/create/preview.tsx` | stack |

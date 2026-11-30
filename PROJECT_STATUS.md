@@ -28,7 +28,7 @@
 |---------|------|------------------|---------------|-------|
 | F1 Local Data Storage | ✅ | ✅ (144 test) | – (smoke Maestro pass) | ✅ 2026-11-30 |
 | F2 Home Screen | ✅ | ✅ (206 test) | ✅ (3 flow) | ✅ 2026-11-30 |
-| F3 Capsule Type Selection | ☐ | ☐ | ☐ | ☐ |
+| F3 Capsule Type Selection | ✅ | ✅ (222 test) | ✅ (4 flow) | ✅ 2026-11-30 |
 | F4 Create Capsule | ☐ | ☐ | ☐ | ☐ |
 | F5 Lock Capsule | ☐ | ☐ | ☐ | ☐ |
 | F6 Capsule Timer | ☐ | ☐ | ☐ | ☐ |

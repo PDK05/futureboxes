@@ -8,10 +8,6 @@ appId: host.exp.exponent
 - launchApp:
     stopApp: false
 - openLink: exp://10.0.2.2:8081
-# Chờ tới khi thấy tấm giới thiệu của Expo Go (Continue) hoặc chính app (Lưu trữ), rồi đóng tấm giới thiệu nếu có.
-- extendedWaitUntil:
-    visible: "Continue|Lưu trữ|Quay lại"
-    timeout: 90000
 - runFlow: subflows/reset-to-home.yaml
 - extendedWaitUntil:
     visible: "Lưu trữ"
