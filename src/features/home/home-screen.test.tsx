@@ -195,5 +195,29 @@ describe('HomeScreen', () => {
       await user.press(screen.getByRole('button', { name: 'Mở hộp' }));
       expect(router.push).toHaveBeenCalledWith({ pathname: '/capsule/[id]/open', params: { id: 'a' } });
     });
+
+    it('giờ hệ thống chỉnh lùi sau khi hộp đã sẵn sàng: hộp đó vẫn "Sẵn sàng mở", hộp khác đếm ngược dài hơn (F6 E6)', async () => {
+      const caps = [card('a', 'goal', 2000), card('b', 'emotion', 60_000)];
+      mockHook.mockReturnValue(state({ capsules: caps }));
+      await renderWithProviders(<HomeScreen />);
+      await advance(2600);
+      expect(screen.getByText('Sẵn sàng mở')).toBeOnTheScreen();
+
+      jest.setSystemTime(Date.now() - HOUR);
+      await advance(1000);
+      expect(screen.getByText('Sẵn sàng mở')).toBeOnTheScreen();
+      expect(screen.getByText(/^1:0\d:\d\d$/)).toBeOnTheScreen(); // hộp b: còn gần 1 giờ
+    });
+
+    it('nhãn trợ năng của thẻ không đổi theo từng giây (chỉ đổi theo phút)', async () => {
+      mockHook.mockReturnValue(state({ capsules: [card('a', 'decision', 5 * HOUR + 30 * MIN + 45_000)] }));
+      await renderWithProviders(<HomeScreen />);
+      const label = () => screen.getByRole('button', { name: /^Hộp Quyết định, đang khóa/ }).props.accessibilityLabel;
+      const before = label();
+      expect(before).toContain('5 giờ 30 phút');
+      await advance(3000);
+      expect(screen.getByText('5:30:42')).toBeOnTheScreen();
+      expect(label()).toBe(before);
+    });
   });
 });

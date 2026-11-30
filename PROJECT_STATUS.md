@@ -31,7 +31,7 @@
 | F3 Capsule Type Selection | ✅ | ✅ (222 test) | ✅ (4 flow) | ✅ 2026-11-30 |
 | F4 Create Capsule | ✅ | ✅ (324 test) | ✅ (5 flow) | ✅ duyệt trước |
 | F5 Lock Capsule | ✅ | ✅ (382 test) | ✅ (6 flow) | ✅ duyệt trước |
-| F6 Capsule Timer | ☐ | ☐ | ☐ | ☐ |
+| F6 Capsule Timer | ✅ | ✅ (414 test) | ✅ (6 flow, qua lock-capsule) | ✅ duyệt trước |
 | F7 Push Notification | ☐ | ☐ | ☐ | ☐ |
 | F8 Open Capsule | ☐ | ☐ | ☐ | ☐ |
 | F9 Reflection Response | ☐ | ☐ | ☐ | ☐ |

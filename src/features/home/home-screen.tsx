@@ -14,7 +14,7 @@ import { HeaderAction, ScreenHeader } from '@/components/screen-header';
 import { Skeleton } from '@/components/skeleton';
 import { Toast } from '@/components/toast';
 import { getCapsuleStatusInfo } from '@/data/capsule-repository';
-import { type EpochMs, type PendingCapsuleCard, getStatus } from '@/domain/capsule';
+import { type EpochMs, type PendingCapsuleCard, getCardStatus } from '@/domain/capsule';
 import { formatCountdown, formatCountdownSpoken } from '@/domain/countdown';
 import { vi } from '@/i18n/vi';
 import { haptic } from '@/lib/haptics';
@@ -23,6 +23,7 @@ import { notificationReminder, useNotificationReminderVisible } from './notifica
 import { NotificationReminderBanner } from './notification-reminder-banner';
 import { useCountdownClock } from './use-countdown-clock';
 import { useHomeCapsules } from './use-home-capsules';
+import { useReadyLatch } from './use-ready-latch';
 import { useSyncDueCapsules } from './use-sync-due-capsules';
 
 const COLUMNS = 2;
@@ -40,23 +41,18 @@ async function isStillOpenable(id: string): Promise<boolean> {
   }
 }
 
-function displayStatus(card: PendingCapsuleCard, now: EpochMs): 'locked' | 'ready' {
-  return getStatus({ status: card.status, openedAt: null, unlockAt: card.unlockAt }, now) === 'ready'
-    ? 'ready'
-    : 'locked';
-}
-
 type HomeCardProps = {
   card: PendingCapsuleCard;
   index: number;
   now: EpochMs;
+  latchedReady: ReadonlySet<string>;
   width: number;
   breathing: boolean;
   onCardPress: (card: PendingCapsuleCard) => void;
 };
 
-const HomeCard = memo(function HomeCard({ card, index, now, width, breathing, onCardPress }: HomeCardProps) {
-  const status = displayStatus(card, now);
+const HomeCard = memo(function HomeCard({ card, index, now, latchedReady, width, breathing, onCardPress }: HomeCardProps) {
+  const status = getCardStatus(card, now, latchedReady);
   const remaining = card.unlockAt - now;
   return (
     <Animated.View
@@ -85,6 +81,7 @@ export function HomeScreen() {
   const { status, capsules, moreCount, reload } = useHomeCapsules();
   const now = useCountdownClock(capsules.map((c) => c.unlockAt));
   useSyncDueCapsules(capsules, now);
+  const latchedReady = useReadyLatch(capsules, now);
   const [notice, setNotice] = useState<{ text: string; nonce: number } | null>(null);
   const dismissNotice = useCallback(() => setNotice(null), []);
   const reminderVisible = useNotificationReminderVisible();
@@ -127,14 +124,14 @@ export function HomeScreen() {
   const onCardPress = useCallback(
     (card: PendingCapsuleCard) => {
       // Trạng thái tính lại lúc chạm, không dựa vào chữ đang hiện.
-      if (displayStatus(card, Date.now()) === 'ready') {
+      if (getCardStatus(card, Date.now(), latchedReady) === 'ready') {
         haptic.light();
         void openCapsule(card.id);
       } else {
         setSheet({ card, visible: true });
       }
     },
-    [openCapsule],
+    [openCapsule, latchedReady],
   );
 
   const closeSheet = useCallback(() => setSheet((s) => (s ? { ...s, visible: false } : s)), []);
@@ -149,7 +146,7 @@ export function HomeScreen() {
   const goArchive = useCallback(() => navigate(() => router.push('/archive')), [navigate]);
 
   // Báo trình đọc màn hình một lần khi có thẻ vừa chuyển sang sẵn sàng.
-  const readyCount = capsules.filter((c) => displayStatus(c, now) === 'ready').length;
+  const readyCount = capsules.filter((c) => getCardStatus(c, now, latchedReady) === 'ready').length;
   const prevReady = useRef<number | null>(null);
   useEffect(() => {
     if (status !== 'ready') return;
@@ -206,7 +203,7 @@ export function HomeScreen() {
         <ScrollView contentContainerStyle={[styles.content, { paddingBottom: scrollBottom }]}>
           <View style={[styles.grid, { maxWidth: contentWidth - 2 * space[5] }]}>
             {capsules.map((card, index) => {
-              const ready = displayStatus(card, now) === 'ready';
+              const ready = getCardStatus(card, now, latchedReady) === 'ready';
               const breathing = ready && readyIndex++ < BREATHING_LIMIT;
               return (
                 <HomeCard
@@ -214,6 +211,7 @@ export function HomeScreen() {
                   card={card}
                   index={index}
                   now={now}
+                  latchedReady={latchedReady}
                   width={cardWidth}
                   breathing={breathing}
                   onCardPress={onCardPress}

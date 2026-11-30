@@ -87,6 +87,21 @@ export function getStatus(
   return now >= capsule.unlockAt ? 'ready' : 'locked';
 }
 
+/**
+ * Trạng thái hiển thị của thẻ trên Màn hình Chính (F6). `latchedReady` là các hộp đã từng hiện
+ * "Sẵn sàng" trong lần tải này: giữ `ready` khi giờ hệ thống bị chỉnh lùi (E6) dù DB chưa kịp ghi.
+ */
+export function getCardStatus(
+  card: PendingCapsuleCard,
+  now: EpochMs,
+  latchedReady: ReadonlySet<string>,
+): 'locked' | 'ready' {
+  if (latchedReady.has(card.id)) return 'ready';
+  return getStatus({ status: card.status, openedAt: null, unlockAt: card.unlockAt }, now) === 'ready'
+    ? 'ready'
+    : 'locked';
+}
+
 /** Loại có câu hỏi tự đánh giá (mọi loại trừ Kỷ niệm). */
 export function hasReflection(type: CapsuleType): boolean {
   return type !== 'memory';
