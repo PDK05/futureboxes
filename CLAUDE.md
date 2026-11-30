@@ -9,7 +9,7 @@ Hướng dẫn cho Claude Code khi làm việc trong repo **FutureBoxes**: ứng
 | 0. Setup môi trường (skills, MCP, tools, chạy thử app Expo) | ✅ |
 | 1. Requirement (`PRD.md`) | ✅ |
 | 2. Design | ✅ |
-| 3. Implement + Test | ☐ |
+| 3. Implement + Test | 🟡 đang làm F1 |
 
 Tiến độ chi tiết (checklist từng bước Design, từng feature F1–F14) được ghi trong `PROJECT_STATUS.md`. Cập nhật file này mỗi khi xong một bước.
 
@@ -86,8 +86,10 @@ npm run test:e2e               # Maestro: chạy toàn bộ .maestro/ (cần dev
 
 - Emulator dùng cho dự án: **`FutureBoxes_Pixel7`** (Pixel 7, Android 36). Mở bằng `emulator -avd FutureBoxes_Pixel7`.
 - Flow Maestro chạy qua Expo Go (`appId: host.exp.exponent`, `openLink: exp://10.0.2.2:8081`). Khi cần development build (thông báo, native module) thì đổi sang appId của app.
+- Maestro trên Windows đọc YAML sai bảng mã (chữ tiếng Việt bị vỡ, assert lỗi). Đặt `JAVA_TOOL_OPTIONS=-Dfile.encoding=UTF-8` trước khi chạy (PowerShell: `$env:JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8"`).
+- Nếu Expo Go hiện bản cũ đã lưu (màn mẫu cũ), tắt hẳn rồi mở lại: `adb shell am force-stop host.exp.exponent` rồi `adb shell am start -a android.intent.action.VIEW -d exp://10.0.2.2:8081 host.exp.exponent`.
 - Jest mock file `.css` qua `test/style-mock.js`.
-- Ngay đầu giai đoạn Implement: chạy `npm run reset-project` rồi xóa thư mục `example/`. Code mẫu của template (`app-tabs.web.tsx`, `use-color-scheme.web.ts`) đang có sẵn 1 lỗi tsc và 1 lỗi lint, và sẽ mất sau bước này.
+- Template Expo đã được reset (2026-11-30): code mẫu đã xóa, tsc và lint sạch. Script `reset-project` không còn dùng.
 
 ## Cấu trúc thư mục
 - `PRD.md`: yêu cầu sản phẩm

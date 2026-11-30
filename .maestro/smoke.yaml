@@ -1,4 +1,4 @@
-# Smoke test: mở app qua Expo Go trên Android emulator và kiểm tra màn hình đầu.
+# Smoke test: mở app qua Expo Go trên Android emulator và kiểm tra màn hình đầu (chữ "Dữ liệu đã sẵn sàng" của src/app/index.tsx, hiện sau khi lớp dữ liệu khởi động xong).
 # Chạy dev server trước (npx expo start), rồi: maestro test .maestro/smoke.yaml
 # stopApp: false — tránh lỗi "device offline" chập chờn của Maestro khi force-stop
 # (https://github.com/mobile-dev-inc/Maestro/issues/3451)
@@ -8,6 +8,6 @@ appId: host.exp.exponent
     stopApp: false
 - openLink: exp://10.0.2.2:8081
 - extendedWaitUntil:
-    visible: "Welcome to.*Expo"
+    visible: "Dữ liệu đã sẵn sàng"
     timeout: 60000
-- assertVisible: "Welcome to.*Expo"
+- assertVisible: "Dữ liệu đã sẵn sàng"

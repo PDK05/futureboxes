@@ -26,7 +26,7 @@
 ## 3. Implement + Test
 | Feature | Code | Unit/Interaction | E2E (Maestro) | Duyệt |
 |---------|------|------------------|---------------|-------|
-| F1 Local Data Storage | ☐ | ☐ | – | ☐ |
+| F1 Local Data Storage | ✅ | ✅ (144 test) | – (smoke Maestro pass) | ✅ 2026-11-30 |
 | F2 Home Screen | ☐ | ☐ | ☐ | ☐ |
 | F3 Capsule Type Selection | ☐ | ☐ | ☐ | ☐ |
 | F4 Create Capsule | ☐ | ☐ | ☐ | ☐ |
