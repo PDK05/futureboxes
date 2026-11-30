@@ -30,7 +30,11 @@ export interface CreateDraft {
   missingPhotoIds: readonly string[];
   /** Thời điểm mở đã thành quá khứ khi ở Xem trước (E9); biểu mẫu hiện lỗi tại trường thời điểm mở. */
   unlockExpired: boolean;
+  /** Lỗi khi khóa (F5) để Xem trước hiện biểu ngữ: không lưu được ảnh hoặc không ghi được hộp. */
+  lockError: LockError | null;
 }
+
+export type LockError = 'photo' | 'save';
 
 export const EMPTY_DRAFT: CreateDraft = {
   type: null,
@@ -41,6 +45,7 @@ export const EMPTY_DRAFT: CreateDraft = {
   unlockPreset: null,
   missingPhotoIds: [],
   unlockExpired: false,
+  lockError: null,
 };
 
 /**
@@ -101,6 +106,13 @@ export const createSession = {
   /** Đánh dấu thời điểm mở đã thành quá khứ (E9). */
   flagUnlockExpired() {
     if (!state.unlockExpired) set({ ...state, unlockExpired: true });
+  },
+  /** F5 báo lỗi lưu: màn khóa quay về Xem trước, nơi hiện biểu ngữ lỗi (dữ liệu soạn vẫn giữ nguyên). */
+  flagLockError(lockError: LockError) {
+    set({ ...state, lockError });
+  },
+  clearLockError() {
+    if (state.lockError !== null) set({ ...state, lockError: null });
   },
   /** Bỏ toàn bộ dữ liệu đang soạn (khi chọn "Bỏ", khi rời luồng, sau khi khóa xong ở F5). */
   reset() {

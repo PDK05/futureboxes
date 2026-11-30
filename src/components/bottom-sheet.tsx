@@ -28,6 +28,10 @@ type Props = {
   onClose: () => void;
   title: string;
   children: ReactNode;
+  /** Hình minh họa đặt phía trên tiêu đề (vd. chuông ở màn giải thích quyền); trang trí, ẩn khỏi trình đọc màn hình. */
+  illustration?: ReactNode;
+  /** Căn giữa tiêu đề (tấm có hình minh họa). */
+  centerTitle?: boolean;
 };
 
 const DISMISS_DISTANCE = 96;
@@ -38,7 +42,7 @@ const EXIT_MS = 200;
  * Tấm trượt đáy dùng chung (components.md mục 9): trượt lên 250 ms, đóng 200 ms; chỉ làm động
  * transform/opacity. Giảm chuyển động: chỉ mờ dần. Cao theo nội dung, cuộn bên trong khi chữ lớn.
  */
-export function BottomSheet({ visible, onClose, title, children }: Props) {
+export function BottomSheet({ visible, onClose, title, children, illustration, centerTitle = false }: Props) {
   const theme = useTheme();
   const c = theme.color;
   const reduce = useReducedMotion();
@@ -131,8 +135,13 @@ export function BottomSheet({ visible, onClose, title, children }: Props) {
             sheetStyle,
           ]}>
           <View style={[styles.handle, { backgroundColor: c.border.strong }]} />
+          {illustration ? (
+            <View accessible={false} importantForAccessibility="no-hide-descendants" style={styles.illustration}>
+              {illustration}
+            </View>
+          ) : null}
           <View ref={titleRef} accessible accessibilityRole="header" accessibilityLabel={title}>
-            <AppText variant="heading" importantForAccessibility="no">
+            <AppText variant="heading" importantForAccessibility="no" style={centerTitle ? styles.centered : undefined}>
               {title}
             </AppText>
           </View>
@@ -164,4 +173,6 @@ const styles = StyleSheet.create({
   },
   handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: radius.full },
   body: { gap: space[4] },
+  illustration: { alignItems: 'center', paddingTop: space[2] },
+  centered: { textAlign: 'center' },
 });

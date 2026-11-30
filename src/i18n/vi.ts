@@ -134,6 +134,30 @@ export const vi = {
     lock: 'Khóa',
     lockA11y: 'Khóa hộp, không thể hoàn tác',
   },
+  lockScreen: {
+    saving: 'Đang lưu hộp...',
+    savingA11y: 'Đang lưu hộp',
+    locked: 'Hộp đã được khóa',
+    opensAt: (when: string) => `Mở vào ${when}`,
+    doneA11y: (when: string) => `Hộp đã được khóa. Mở vào ${when}.`,
+    skip: 'Bỏ qua hoạt ảnh',
+  },
+  lockError: {
+    photo: 'Không lưu được ảnh, có thể bộ nhớ đầy. Thử lại hoặc bỏ bớt ảnh',
+    save: 'Không lưu được hộp, hãy thử lại',
+    retry: 'Thử lại',
+  },
+  notificationPrimer: {
+    title: 'Bật thông báo để không bỏ lỡ hộp của bạn',
+    message: 'Khi đến giờ mở, FutureBoxes sẽ báo cho bạn ngay cả khi ứng dụng đang đóng.',
+    continue: 'Tiếp tục',
+    continueA11y: 'Tiếp tục để bật thông báo',
+  },
+  notificationReminder: {
+    message: 'Bật thông báo để biết khi hộp sẵn sàng',
+    openSettings: 'Mở Cài đặt',
+    dismissA11y: 'Đóng nhắc bật thông báo',
+  },
   photoViewer: {
     counter: (i: number, total: number) => `${i} / ${total}`,
     pageA11y: (i: number, total: number) => `Ảnh ${i} trên ${total}`,

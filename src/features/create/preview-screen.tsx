@@ -55,7 +55,10 @@ function Preview({ type, unlockAt }: { type: NonNullable<ReturnType<typeof useCr
   const photoUris = draft.photos.map((p) => p.uri);
   const thumbSize = Math.floor((Math.min(width, maxContentWidth) - space[5] * 2 - space[3] * (MAX_PHOTOS - 1)) / MAX_PHOTOS);
 
-  const edit = () => router.back();
+  const edit = () => {
+    createSession.clearLockError();
+    router.back();
+  };
 
   /**
    * Kiểm tra lại trước khi cho khóa (E9): thời điểm mở có thể đã thành quá khứ, ảnh tạm có thể đã bị dọn.
@@ -90,11 +93,7 @@ function Preview({ type, unlockAt }: { type: NonNullable<ReturnType<typeof useCr
     setLockOpen(true);
   };
 
-  const lock = () => {
-    if (!verify()) {
-      setLockOpen(false);
-      return;
-    }
+  const startLock = () => {
     const request: LockRequest = {
       type,
       content: draft.content,
@@ -106,10 +105,32 @@ function Preview({ type, unlockAt }: { type: NonNullable<ReturnType<typeof useCr
     void confirmLock(request);
   };
 
+  const lock = () => {
+    if (!verify()) {
+      setLockOpen(false);
+      return;
+    }
+    startLock();
+  };
+
+  // "Thử lại" ở biểu ngữ lỗi khóa: người dùng đã xác nhận trước đó nên khóa lại ngay, không hỏi lại.
+  const retryLock = () => {
+    if (verify()) startLock();
+  };
+
   return (
     <View style={[styles.root, { backgroundColor: c.bg.base }]}>
       <ScreenHeader variant="back" title={vi.preview.title} onBack={edit} />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.content}>
+        {draft.lockError ? (
+          <Banner
+            tone="error"
+            message={draft.lockError === 'photo' ? vi.lockError.photo : vi.lockError.save}
+            actionLabel={vi.lockError.retry}
+            onAction={retryLock}
+            testID="preview-lock-error"
+          />
+        ) : null}
         <View style={styles.typeBlock} accessible accessibilityLabel={`${vi.preview.typeLabel(label)}. ${vi.preview.opensAt(when)}, ${formatOpensIn(unlockAt, openedAt)}`}>
           <TypeIcon type={type} size={48} />
           <View style={styles.flex}>

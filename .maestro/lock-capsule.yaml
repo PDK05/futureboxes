@@ -1,0 +1,90 @@
+# F5: Khóa hộp (kèm E2E còn nợ của F2: lưới, thẻ đếm ngược, tấm đáy hộp đã khóa).
+# Tạo hộp Mục tiêu không ảnh, mở sau "1 tuần" -> Xem trước -> Khóa hộp -> xác nhận -> (tấm giải thích quyền thông báo
+# và hộp thoại xin quyền của hệ điều hành, nếu có) -> (hoạt ảnh tự chạy) -> về Màn hình Chính thấy thẻ Mục tiêu
+# có đếm ngược "6 ngày ..." -> chạm thẻ thấy tấm đáy "Hộp này sẽ mở vào".
+# Dữ liệu nhập dùng chữ không dấu (inputText không gõ được tiếng Việt có dấu trên Android).
+appId: host.exp.exponent
+---
+- clearState
+- launchApp
+- openLink: exp://10.0.2.2:8081
+- runFlow: subflows/reset-to-home.yaml
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 90000
+- tapOn: "Tạo hộp"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000
+- tapOn: "Đặt mục tiêu và theo dõi kết quả"
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Tạo hộp Mục tiêu"
+    timeout: 10000
+- tapOn: "Viết cho chính bạn trong tương lai..."
+- inputText: "Gui ban cua mot tuan sau"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Bạn đã đạt được mục tiêu chưa?"
+- tapOn: "Bạn đã đạt được mục tiêu chưa?"
+- inputText: "Ban da hoan thanh chua"
+- hideKeyboard
+- tapOn: "Chưa chọn"
+- extendedWaitUntil:
+    visible: "1 tuần"
+    timeout: 10000
+- tapOn: "1 tuần"
+- tapOn: "Xong"
+- extendedWaitUntil:
+    visible: ".*mở.sau.7.ngày.*"
+    timeout: 10000
+- tapOn: "Xem trước"
+- extendedWaitUntil:
+    visible: "Khóa hộp"
+    timeout: 10000
+
+# Khóa hộp: hộp thoại xác nhận rồi mới lưu.
+- tapOn: "Khóa hộp"
+- extendedWaitUntil:
+    visible: "Khóa hộp này?"
+    timeout: 10000
+- tapOn: "Khóa"
+
+# Tấm giải thích quyền thông báo (chỉ hiện khi chưa hỏi) -> hộp xin quyền của hệ điều hành (nếu có).
+- extendedWaitUntil:
+    visible: "Bật thông báo để không bỏ lỡ hộp của bạn|Hộp đã được khóa|Mục tiêu"
+    timeout: 20000
+- runFlow:
+    when:
+      visible: "Bật thông báo để không bỏ lỡ hộp của bạn"
+    commands:
+      - tapOn: "Tiếp tục"
+      - runFlow:
+          when:
+            visible: "Allow|Cho phép"
+          commands:
+            - tapOn: "Allow|Cho phép"
+
+# Dòng "Hộp đã được khóa" chỉ hiện khoảng 2-3 giây và mỗi thao tác chạm của Maestro tốn ~3 giây nên không bắt được
+# ổn định; dòng đó được kiểm trong lock-screen.test.tsx. Ở đây kiểm kết quả cuối: đã về Màn hình Chính và có thẻ mới.
+# Hoạt ảnh đóng hộp rồi tự về Màn hình Chính: thẻ Mục tiêu đang khóa với đếm ngược 6 ngày.
+# Đếm ngược xuống dòng sau "6 ngày" nên dùng lớp ký tự bất kỳ thay cho dấu chấm.
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 30000
+# Vừa khóa xong có thể còn tròn "7 ngày 0 giờ 0 phút" hoặc đã xuống "6 ngày 23 giờ ..." tùy độ trễ nên nhận cả hai.
+- assertVisible: '[67] ngày[\s\S]*'
+- assertVisible: "Mục tiêu"
+- assertNotVisible: "Tạo hộp thời gian đầu tiên"
+
+# Chạm thẻ: tấm đáy cho biết ngày giờ mở, không lộ nội dung.
+- tapOn: "Mục tiêu"
+- extendedWaitUntil:
+    visible: "Hộp này sẽ mở vào"
+    timeout: 10000
+- assertNotVisible: "Gui ban cua mot tuan sau"
+- assertVisible: "Đóng"
+- tapOn: "Đóng"
+- extendedWaitUntil:
+    notVisible: "Hộp này sẽ mở vào"
+    timeout: 10000

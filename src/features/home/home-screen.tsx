@@ -19,6 +19,8 @@ import { formatCountdown, formatCountdownSpoken } from '@/domain/countdown';
 import { vi } from '@/i18n/vi';
 import { haptic } from '@/lib/haptics';
 import { maxContentWidth, motion, space, useTheme } from '@/theme';
+import { notificationReminder, useNotificationReminderVisible } from './notification-reminder';
+import { NotificationReminderBanner } from './notification-reminder-banner';
 import { useCountdownClock } from './use-countdown-clock';
 import { useHomeCapsules } from './use-home-capsules';
 import { useSyncDueCapsules } from './use-sync-due-capsules';
@@ -85,6 +87,7 @@ export function HomeScreen() {
   useSyncDueCapsules(capsules, now);
   const [notice, setNotice] = useState<{ text: string; nonce: number } | null>(null);
   const dismissNotice = useCallback(() => setNotice(null), []);
+  const reminderVisible = useNotificationReminderVisible();
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -169,6 +172,8 @@ export function HomeScreen() {
         title={vi.appName}
         trailing={<HeaderAction icon="archive-outline" label={vi.home.archive} onPress={goArchive} />}
       />
+
+      <NotificationReminderBanner visible={reminderVisible} onDismiss={notificationReminder.dismiss} />
 
       {status === 'loading' ? (
         <ScrollView

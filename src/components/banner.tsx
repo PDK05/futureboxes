@@ -2,7 +2,8 @@ import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import Animated, { FadeIn, useReducedMotion } from 'react-native-reanimated';
 
-import { type IconName, motion, radius, space, useTheme } from '@/theme';
+import { type IconName, minTouch, motion, radius, space, useTheme } from '@/theme';
+import { PressableScale } from './pressable-scale';
 import { AppText } from './app-text';
 import { Button } from './button';
 
@@ -12,6 +13,9 @@ type Props = {
   icon?: IconName;
   actionLabel?: string;
   onAction?: () => void;
+  /** Có thì hiện nút đóng (x) 44 pt bên phải. */
+  onDismiss?: () => void;
+  dismissLabel?: string;
   testID?: string;
 };
 
@@ -19,7 +23,7 @@ type Props = {
  * Dải thông tin/cảnh báo (components.md mục 10): biểu tượng + chữ + nút chữ. Không dùng màu làm kênh duy nhất.
  * `warning` dùng cho quyền ảnh bị từ chối và khối nhắc "Sau khi khóa" (nền `warning.soft`).
  */
-export function Banner({ tone, message, icon, actionLabel, onAction, testID }: Props) {
+export function Banner({ tone, message, icon, actionLabel, onAction, onDismiss, dismissLabel = 'Đóng', testID }: Props) {
   const theme = useTheme();
   const reduce = useReducedMotion();
   const c = theme.color;
@@ -42,6 +46,15 @@ export function Banner({ tone, message, icon, actionLabel, onAction, testID }: P
         <AppText variant="body" style={styles.message}>
           {message}
         </AppText>
+        {onDismiss ? (
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityLabel={dismissLabel}
+            onPress={onDismiss}
+            style={styles.dismiss}>
+            <Ionicons name="close" size={20} color={c.text.secondary} importantForAccessibility="no" />
+          </PressableScale>
+        ) : null}
       </View>
       {actionLabel && onAction ? (
         <View style={styles.action}>
@@ -55,6 +68,7 @@ export function Banner({ tone, message, icon, actionLabel, onAction, testID }: P
 const styles = StyleSheet.create({
   root: { borderRadius: radius.md, borderWidth: 1, padding: space[3], gap: space[1] },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: space[2] },
-  message: { flex: 1 },
+  message: { flex: 1, paddingTop: space[1] },
+  dismiss: { width: minTouch, height: minTouch, alignItems: 'center', justifyContent: 'center', margin: -space[3] },
   action: { alignItems: 'flex-start', paddingLeft: space[6] },
 });

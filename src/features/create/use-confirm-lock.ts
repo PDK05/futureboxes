@@ -1,7 +1,9 @@
 import { useCallback } from 'react';
+import { router } from 'expo-router';
 
 import type { CapsuleType, EpochMs } from '@/domain/capsule';
-import type { DraftPhoto } from './create-session';
+import { lockSession } from '@/features/lock/lock-session';
+import { type DraftPhoto, createSession } from './create-session';
 
 /** Dữ liệu đã kiểm tra hợp lệ, gửi sang F5 khi người dùng xác nhận "Khóa". */
 export interface LockRequest {
@@ -14,15 +16,13 @@ export interface LockRequest {
 }
 
 /**
- * CHƯA NỐI (thuộc F5, agent-react): hành động khóa thật, gồm kiểm tra lại thời điểm mở (E9), nén và chép ảnh,
- * ghi cơ sở dữ liệu, đặt lịch thông báo, rồi chuyển sang màn hình khóa hộp.
- * Hiện là hàm rỗng; hộp thoại xác nhận chỉ đóng lại. agent-react thay thân hook này (giữ nguyên chữ ký).
- *
- * Khi lỗi lưu: quay lại Xem trước và hiện biểu ngữ lỗi (preview-capsule.md mục 6) — chưa có chỗ nhận lỗi;
- * thêm tham số nếu cần.
+ * Bấm "Khóa" trong hộp thoại xác nhận: lưu yêu cầu vào `lockSession` rồi mở màn khóa hộp (`/create/locking`),
+ * nơi `useLockFlow` (F5, agent-react) làm nghiệp vụ lưu thật. Phần chuyển màn hình là của giao diện, đã nối.
  */
 export function useConfirmLock(): (request: LockRequest) => void | Promise<void> {
-  return useCallback((_request: LockRequest) => {
-    // TODO(F5): nối nghiệp vụ khóa hộp.
+  return useCallback((request: LockRequest) => {
+    createSession.clearLockError();
+    lockSession.set(request);
+    router.push('/create/locking');
   }, []);
 }

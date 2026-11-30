@@ -222,4 +222,32 @@ describe('Xem trước (F4)', () => {
     expect(router.back).toHaveBeenCalled();
     expect(createSession.get().missingPhotoIds).toEqual(['p2']);
   });
+  describe('lỗi khi khóa (F5)', () => {
+    it('lỗi ghi hộp: hiện biểu ngữ "Không lưu được hộp, hãy thử lại", dữ liệu soạn vẫn còn', async () => {
+      fill('goal');
+      createSession.flagLockError('save');
+      await render();
+      expect(screen.getByText('Không lưu được hộp, hãy thử lại')).toBeOnTheScreen();
+      expect(screen.getByTestId('preview-content')).toHaveTextContent(/Gửi bạn của một năm sau/);
+    });
+
+    it('lỗi ảnh: hiện câu về bộ nhớ đầy; "Thử lại" khóa lại ngay (không hỏi lại) và xóa lỗi', async () => {
+      fill('goal');
+      createSession.flagLockError('photo');
+      const user = await render();
+      expect(screen.getByText('Không lưu được ảnh, có thể bộ nhớ đầy. Thử lại hoặc bỏ bớt ảnh')).toBeOnTheScreen();
+      await user.press(screen.getByRole('button', { name: 'Thử lại' }));
+      expect(mockLock).toHaveBeenCalledTimes(1);
+      expect(screen.queryByText('Khóa hộp này?')).not.toBeOnTheScreen();
+    });
+
+    it('không có lỗi thì không có biểu ngữ; "Sửa" xóa lỗi', async () => {
+      fill('goal');
+      const user = await render();
+      expect(screen.queryByTestId('preview-lock-error')).not.toBeOnTheScreen();
+      createSession.flagLockError('save');
+      await user.press(screen.getByRole('button', { name: 'Sửa' }));
+      expect(createSession.get().lockError).toBeNull();
+    });
+  });
 });

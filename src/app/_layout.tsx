@@ -67,6 +67,8 @@ export default function RootLayout() {
           }}>
           {/* F3: hiện từ dưới lên như tấm phủ (select-type.md mục 4). */}
           <Stack.Screen name="create/type" options={{ animation: 'slide_from_bottom' }} />
+          {/* F5: màn khóa hộp mờ vào, không vuốt quay lại (đang ghi dữ liệu). */}
+          <Stack.Screen name="create/locking" options={{ animation: 'fade', gestureEnabled: false }} />
         </Stack>
       </>
     );
