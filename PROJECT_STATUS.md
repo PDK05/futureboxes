@@ -33,7 +33,7 @@
 | F5 Lock Capsule | ✅ | ✅ (382 test) | ✅ (6 flow) | ✅ duyệt trước |
 | F6 Capsule Timer | ✅ | ✅ (414 test) | ✅ (6 flow, qua lock-capsule) | ✅ duyệt trước |
 | F7 Push Notification | ✅ | ✅ (459 test) | 🟡 6 flow; chạm thông báo cần development build | ✅ duyệt trước |
-| F8 Open Capsule | ☐ | ☐ | ☐ | ☐ |
+| F8 Open Capsule | ✅ | ✅ (497 test) | ✅ open-capsule (cần đổi giờ emulator: `npm run test:e2e:open`) | ✅ duyệt trước |
 | F9 Reflection Response | ☐ | ☐ | ☐ | ☐ |
 | F10 Celebration Effects | ☐ | ☐ | ☐ | ☐ |
 | F11 Archive/History | ☐ | ☐ | ☐ | ☐ |
@@ -52,3 +52,5 @@
 - F7: kiểm chứng chạm thông báo mở đúng hộp (app ở nền + đã tắt hẳn) cần development build (`npx expo run:android`) vì Expo Go Android sập khi chạm thông báo. Đã kiểm thật: thông báo hiện đúng giờ khi app ở nền.
 - F7: Android 14+ cần quyền báo thức chính xác (`SCHEDULE_EXACT_ALARM`, đã khai báo trong app.json) — chưa có bước xin quyền trong giao diện; không có thì thông báo có thể trễ tới ~1 giờ.
 - F7 E7: chạm thông báo khi đang soạn hộp hiện bỏ form không hỏi "Bỏ hộp đang soạn?".
+- F8: lỗi đọc hộp (không tồn tại, DB lỗi) theo flow E3: về Màn hình Chính + thông báo ngắn (Màn hình Chính nhận `notice=error`), không dùng ErrorState + Thử lại (ErrorState trong `OpenCapsuleView` hiện không được dùng). Màn tự đánh giá `/capsule/[id]/reflect` và hiệu ứng hoài niệm (`src/features/open/nostalgia.ts`) là điểm nối giữ chỗ cho F9/F10; F9 phải ghi `opened` + gọi `cancelCapsuleNotification` khi hoàn tất.
+- F8 E2E: `open-capsule.yaml` (tag `needs-clock`, bị `npm run test:e2e` bỏ qua) cần hộp đã tới giờ nên chạy qua `npm run test:e2e:open`: tạo 2 hộp "1 tuần", đẩy giờ emulator lên 8 ngày, chạy flow, luôn khôi phục giờ (finally). Flow phải dùng `launchApp: stopApp: false` + `openLink` (stopApp true làm Expo Go dừng ở màn danh sách).

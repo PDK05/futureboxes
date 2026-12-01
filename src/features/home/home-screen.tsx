@@ -94,13 +94,14 @@ export function HomeScreen() {
   }, []);
   const [sheet, setSheet] = useState<{ card: PendingCapsuleCard; visible: boolean } | null>(null);
 
-  // F7: chạm thông báo dẫn về đây với `notice` (gone: toast; locked: tấm "Chưa đến giờ mở" của hộp `id`).
+  // F7: chạm thông báo dẫn về đây với `notice` (gone/error: toast; locked: tấm "Chưa đến giờ mở" của hộp `id`).
   const params = useLocalSearchParams<{ notice?: string; id?: string; n?: string }>();
   const [handledNotice, setHandledNotice] = useState<string | null>(null);
   if (params.notice && params.n && params.n !== handledNotice) {
-    if (params.notice === 'gone') {
+    if (params.notice === 'gone' || params.notice === 'error') {
       setHandledNotice(params.n);
-      setNotice((prev) => ({ text: vi.home.capsuleGone, nonce: (prev?.nonce ?? 0) + 1 }));
+      const text = params.notice === 'gone' ? vi.home.capsuleGone : vi.openCapsule.loadError;
+      setNotice((prev) => ({ text, nonce: (prev?.nonce ?? 0) + 1 }));
     } else if (params.notice === 'locked' && status === 'ready') {
       setHandledNotice(params.n);
       const card = capsules.find((c) => c.id === params.id);

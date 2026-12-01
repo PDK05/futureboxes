@@ -1,0 +1,76 @@
+# F8: Mở hộp. Nửa sau của kịch bản; cần 2 hộp "1 tuần" (Mục tiêu, Kỷ niệm) đã tới giờ mở.
+# KHÔNG chạy riêng: scripts/e2e-open.ps1 chạy subflows/open-prepare.yaml, đẩy giờ emulator lên 8 ngày, chạy tệp này
+# rồi khôi phục giờ (nên `npm run test:e2e` bỏ qua tệp này qua tag needs-clock).
+# Mục tiêu: thẻ Sẵn sàng -> hoạt ảnh mở hộp (chạm bỏ qua) -> nội dung -> Tiếp tục -> màn tự đánh giá (F9, giữ chỗ)
+#   -> quay lại -> nội dung -> quay lại -> Màn hình Chính, hộp VẪN còn (chưa ghi opened, GĐ8.1).
+# Kỷ niệm: Tiếp tục -> ghi opened -> màn Chi tiết (F11, giữ chỗ) -> quay lại -> Lưu trữ -> quay lại -> Chính, hộp biến mất.
+appId: host.exp.exponent
+tags:
+  - needs-clock
+---
+- launchApp:
+    stopApp: false
+- openLink: exp://10.0.2.2:8081
+- runFlow: subflows/reset-to-home.yaml
+- extendedWaitUntil:
+    visible: "Sẵn sàng.*"
+    timeout: 60000
+
+# Mục tiêu: mở hộp, chạm bỏ qua hoạt ảnh.
+- tapOn: "Mục tiêu"
+- extendedWaitUntil:
+    visible: "Tiếp tục|Bỏ qua hoạt ảnh|Đang mở hộp"
+    timeout: 20000
+- runFlow:
+    when:
+      notVisible: "Noi dung muc tieu de mo"
+    commands:
+      - tapOn: "Bỏ qua hoạt ảnh"
+- extendedWaitUntil:
+    visible: "Noi dung muc tieu de mo"
+    timeout: 10000
+# Một dòng: "Tạo ngày 01/12/2026  •  Đã chờ 8 ngày." (AC 8.5).
+- assertVisible: "Tạo ngày.*Đã chờ 8 ngày.*"
+- assertVisible: "Tiếp tục"
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Tự đánh giá.*"
+    timeout: 10000
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Noi dung muc tieu de mo"
+    timeout: 10000
+- back
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 10000
+- assertVisible: "Mục tiêu"
+
+# Kỷ niệm: mở, Tiếp tục -> ghi opened -> Chi tiết.
+- tapOn: "Kỷ niệm"
+- extendedWaitUntil:
+    visible: "Tiếp tục|Bỏ qua hoạt ảnh|Đang mở hộp"
+    timeout: 20000
+- runFlow:
+    when:
+      notVisible: "Mot ky niem de mo"
+    commands:
+      - tapOn: "Bỏ qua hoạt ảnh"
+- extendedWaitUntil:
+    visible: "Mot ky niem de mo"
+    timeout: 10000
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Chi tiết.*"
+    timeout: 15000
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Màn hình này đang được xây dựng."
+    timeout: 10000
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 10000
+# Hộp Kỷ niệm đã mở nên biến mất khỏi Màn hình Chính (AC 10.7); Mục tiêu còn.
+- assertNotVisible: "Kỷ niệm"
+- assertVisible: "Mục tiêu"

@@ -10,7 +10,7 @@ $env:JAVA_TOOL_OPTIONS = "-Dfile.encoding=UTF-8 -Djava.io.tmpdir=$tmp"
 $env:PATH = "$env:PATH;$env:USERPROFILE\.maestro\bin;D:\Android\Sdk\platform-tools"
 
 try {
-  maestro test $Target
+  maestro test $Target --exclude-tags=needs-clock
   $code = $LASTEXITCODE
 } finally {
   Get-ChildItem $tmp -Filter 'tmp*.apk' -Force -ErrorAction SilentlyContinue | Remove-Item -Force -ErrorAction SilentlyContinue

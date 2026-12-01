@@ -1,9 +1,5 @@
-import { useLocalSearchParams } from 'expo-router';
+import { OpenCapsuleScreen } from '@/features/open/open-capsule-screen';
 
-import { PlaceholderScreen } from '@/components/placeholder-screen';
-
-// MÀN GIỮ CHỖ: Mở hộp sẽ làm ở F8. Tạm hiện id để kiểm chứng điều hướng từ thông báo (F7).
-export default function OpenCapsulePlaceholder() {
-  const { id } = useLocalSearchParams<{ id: string }>();
-  return <PlaceholderScreen title={`Mở hộp ${id}`} />;
+export default function OpenCapsuleRoute() {
+  return <OpenCapsuleScreen />;
 }

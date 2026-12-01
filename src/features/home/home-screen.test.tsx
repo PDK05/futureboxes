@@ -74,6 +74,13 @@ describe('HomeScreen: đích từ thông báo (F7)', () => {
     expect(await screen.findByText('Hộp này không còn tồn tại')).toBeOnTheScreen();
   });
 
+  it('notice=error (F8: lỗi đọc hộp): hiện "Không mở được hộp"', async () => {
+    mockParams.value = { notice: 'error', n: '3' };
+    mockHook.mockReturnValue(state({ capsules: six() }));
+    await renderWithProviders(<HomeScreen />);
+    expect(await screen.findByText('Không mở được hộp')).toBeOnTheScreen();
+  });
+
   it('notice=locked: mở tấm "Hộp này sẽ mở vào" của đúng hộp', async () => {
     mockParams.value = { notice: 'locked', id: '3', n: '2' };
     mockHook.mockReturnValue(state({ capsules: six() }));

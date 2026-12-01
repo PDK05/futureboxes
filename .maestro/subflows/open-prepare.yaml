@@ -1,0 +1,103 @@
+# Chuẩn bị cho open-capsule.yaml (F8): xóa dữ liệu rồi tạo + khóa 2 hộp "1 tuần": một Mục tiêu (có câu hỏi) và một Kỷ niệm.
+# KHÔNG chạy riêng: scripts/e2e-open.ps1 chạy tệp này, đẩy giờ emulator lên 8 ngày, rồi chạy open-capsule.yaml.
+# Dữ liệu nhập dùng chữ không dấu (inputText không gõ được tiếng Việt có dấu trên Android).
+appId: host.exp.exponent
+---
+- clearState
+- launchApp
+- openLink: exp://10.0.2.2:8081
+- runFlow: reset-to-home.yaml
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 90000
+
+# Hộp 1: Mục tiêu.
+- tapOn: "Tạo hộp"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000
+- tapOn: "Đặt mục tiêu và theo dõi kết quả"
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Tạo hộp Mục tiêu"
+    timeout: 10000
+- tapOn: "Viết cho chính bạn trong tương lai..."
+- inputText: "Noi dung muc tieu de mo"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Bạn đã đạt được mục tiêu chưa?"
+- tapOn: "Bạn đã đạt được mục tiêu chưa?"
+- inputText: "Ban da hoan thanh chua"
+- hideKeyboard
+- tapOn: "Chưa chọn"
+- extendedWaitUntil:
+    visible: "1 tuần"
+    timeout: 10000
+- tapOn: "1 tuần"
+- tapOn: "Xong"
+- extendedWaitUntil:
+    visible: ".*mở.sau.7.ngày.*"
+    timeout: 10000
+- tapOn: "Xem trước"
+- extendedWaitUntil:
+    visible: "Khóa hộp"
+    timeout: 10000
+- tapOn: "Khóa hộp"
+- extendedWaitUntil:
+    visible: "Khóa hộp này?"
+    timeout: 10000
+- tapOn: "Khóa"
+- extendedWaitUntil:
+    visible: "Bật thông báo để không bỏ lỡ hộp của bạn|Hộp đã được khóa|Mục tiêu"
+    timeout: 20000
+- runFlow:
+    when:
+      visible: "Bật thông báo để không bỏ lỡ hộp của bạn"
+    commands:
+      - tapOn: "Tiếp tục"
+      - runFlow:
+          when:
+            visible: "Allow|Cho phép"
+          commands:
+            - tapOn: "Allow|Cho phép"
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 30000
+- assertVisible: "Mục tiêu"
+
+# Hộp 2: Kỷ niệm (không có câu hỏi).
+- tapOn: "Tạo hộp"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000
+- tapOn: "Lưu giữ khoảnh khắc đáng nhớ"
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Tạo hộp Kỷ niệm"
+    timeout: 10000
+- tapOn: "Viết cho chính bạn trong tương lai..."
+- inputText: "Mot ky niem de mo"
+- hideKeyboard
+- tapOn: "Chưa chọn"
+- extendedWaitUntil:
+    visible: "1 tuần"
+    timeout: 10000
+- tapOn: "1 tuần"
+- tapOn: "Xong"
+- extendedWaitUntil:
+    visible: ".*mở.sau.7.ngày.*"
+    timeout: 10000
+- tapOn: "Xem trước"
+- extendedWaitUntil:
+    visible: "Khóa hộp"
+    timeout: 10000
+- tapOn: "Khóa hộp"
+- extendedWaitUntil:
+    visible: "Khóa hộp này?"
+    timeout: 10000
+- tapOn: "Khóa"
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 30000
+- assertVisible: "Kỷ niệm"
+- assertVisible: "Mục tiêu"

@@ -5,7 +5,7 @@ import { type EpochMs, getStatus } from '@/domain/capsule';
 export type NotificationTarget =
   | { kind: 'open'; id: string }
   | { kind: 'archive-detail'; id: string }
-  | { kind: 'home'; notice: 'gone' | null }
+  | { kind: 'home'; notice: 'gone' | 'error' | null }
   | { kind: 'home'; notice: 'locked'; id: string };
 
 /** Lấy `capsuleId` từ dữ liệu thông báo; null nếu thiếu hoặc hỏng (E4). */

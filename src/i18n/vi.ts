@@ -158,6 +158,22 @@ export const vi = {
     openSettings: 'Mở Cài đặt',
     dismissA11y: 'Đóng nhắc bật thông báo',
   },
+  // F8: Mở hộp (open-capsule.md). "Đang tải hộp" và câu lỗi phụ là bổ sung ngoài copy.md.
+  openCapsule: {
+    opening: 'Đang mở hộp',
+    skip: 'Bỏ qua hoạt ảnh',
+    skipHint: 'Chạm để bỏ qua',
+    loadingA11y: 'Đang tải hộp',
+    createdOn: (date: string) => `Tạo ngày ${date}`,
+    waitedDays: (n: number) => `Đã chờ ${n} ngày`,
+    waitedLessThanDay: 'Đã chờ chưa đầy 1 ngày',
+    summaryA11y: (type: string, created: string, waited: string) => `Hộp ${type}. ${created}. ${waited}.`,
+    continue: 'Tiếp tục',
+    saveError: 'Không lưu được, hãy thử lại',
+    retry: 'Thử lại',
+    loadError: 'Không mở được hộp',
+    loadErrorMessage: 'Hãy thử lại sau ít phút.',
+  },
   photoViewer: {
     counter: (i: number, total: number) => `${i} / ${total}`,
     pageA11y: (i: number, total: number) => `Ảnh ${i} trên ${total}`,

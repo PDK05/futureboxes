@@ -57,7 +57,8 @@
     "lint": "expo lint",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:e2e": "powershell -ExecutionPolicy Bypass -File scripts/e2e.ps1"
+    "test:e2e": "powershell -ExecutionPolicy Bypass -File scripts/e2e.ps1",
+    "test:e2e:open": "powershell -ExecutionPolicy Bypass -File scripts/e2e-open.ps1"
   },
   "private": true,
   "jest": {
