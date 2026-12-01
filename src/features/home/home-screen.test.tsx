@@ -6,7 +6,11 @@ import { renderWithProviders } from '../../../test/render';
 import { HomeScreen } from './home-screen';
 import type { HomeCapsulesState } from './use-home-capsules';
 
-jest.mock('expo-router', () => ({ router: { push: jest.fn(), back: jest.fn() } }));
+const mockParams: { value: Record<string, string> } = { value: {} };
+jest.mock('expo-router', () => ({
+  router: { push: jest.fn(), back: jest.fn() },
+  useLocalSearchParams: () => mockParams.value,
+}));
 
 const mockRepo = {
   getCapsuleStatusInfo: jest.fn(),
@@ -53,12 +57,36 @@ async function advance(ms: number) {
 }
 
 beforeEach(() => {
+  mockParams.value = {};
   jest.mocked(router.push).mockClear();
   mockHook.mockReset();
   mockRepo.getCapsuleStatusInfo.mockReset().mockImplementation(async (id: string) => ({
     id, type: 'goal', status: 'ready', unlockAt: 0, openedAt: null,
   }));
   mockRepo.syncReadyStatus.mockReset().mockResolvedValue(0);
+});
+
+describe('HomeScreen: đích từ thông báo (F7)', () => {
+  it('notice=gone: hiện thông báo ngắn "Hộp này không còn tồn tại"', async () => {
+    mockParams.value = { notice: 'gone', n: '1' };
+    mockHook.mockReturnValue(state({ capsules: six() }));
+    await renderWithProviders(<HomeScreen />);
+    expect(await screen.findByText('Hộp này không còn tồn tại')).toBeOnTheScreen();
+  });
+
+  it('notice=locked: mở tấm "Hộp này sẽ mở vào" của đúng hộp', async () => {
+    mockParams.value = { notice: 'locked', id: '3', n: '2' };
+    mockHook.mockReturnValue(state({ capsules: six() }));
+    await renderWithProviders(<HomeScreen />);
+    expect(await screen.findByText('Hộp này sẽ mở vào', { includeHiddenElements: true })).toBeOnTheScreen();
+  });
+
+  it('không có notice: không hiện gì thêm', async () => {
+    mockHook.mockReturnValue(state({ capsules: six() }));
+    await renderWithProviders(<HomeScreen />);
+    expect(screen.queryByText('Hộp này không còn tồn tại')).not.toBeOnTheScreen();
+    expect(screen.queryByText('Hộp này sẽ mở vào', { includeHiddenElements: true })).not.toBeOnTheScreen();
+  });
 });
 
 describe('HomeScreen', () => {

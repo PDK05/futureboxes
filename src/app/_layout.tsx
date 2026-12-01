@@ -14,9 +14,12 @@ import { Button } from '@/components/button';
 import { SchemaTooNewError } from '@/data/migrations';
 import { initDataLayer } from '@/data/init';
 import { vi } from '@/i18n/vi';
+import { configureForegroundNotifications, reconcileNotifications } from '@/features/notifications';
+import { useNotificationObserver } from '@/features/notifications/use-notification-observer';
 import { darkTheme, space } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
+configureForegroundNotifications();
 // Nền gốc cùng màu chủ đề để không nháy trắng khi chuyển màn hình.
 SystemUI.setBackgroundColorAsync(darkTheme.color.bg.base).catch(() => {});
 
@@ -31,10 +34,16 @@ export default function RootLayout() {
   const fontsSettled = fontsLoaded || fontError !== null;
 
   const [state, setState] = useState<LaunchState>('loading');
+  // Chỉ xử lý chạm thông báo khi dữ liệu đã sẵn sàng (F7: chờ F1 xong).
+  useNotificationObserver(state === 'ready');
 
   const start = useCallback(() => {
     initDataLayer()
-      .then(() => setState('ready'))
+      .then(() => {
+        setState('ready');
+        // F1/F7: đối soát lịch thông báo ở nền, không chặn giao diện.
+        void reconcileNotifications();
+      })
       .catch((error: unknown) =>
         setState(error instanceof SchemaTooNewError ? 'schemaTooNew' : 'error'),
       );

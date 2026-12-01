@@ -32,7 +32,7 @@
 | F4 Create Capsule | ✅ | ✅ (324 test) | ✅ (5 flow) | ✅ duyệt trước |
 | F5 Lock Capsule | ✅ | ✅ (382 test) | ✅ (6 flow) | ✅ duyệt trước |
 | F6 Capsule Timer | ✅ | ✅ (414 test) | ✅ (6 flow, qua lock-capsule) | ✅ duyệt trước |
-| F7 Push Notification | ☐ | ☐ | ☐ | ☐ |
+| F7 Push Notification | ✅ | ✅ (459 test) | 🟡 6 flow; chạm thông báo cần development build | ✅ duyệt trước |
 | F8 Open Capsule | ☐ | ☐ | ☐ | ☐ |
 | F9 Reflection Response | ☐ | ☐ | ☐ | ☐ |
 | F10 Celebration Effects | ☐ | ☐ | ☐ | ☐ |
@@ -49,3 +49,6 @@
 ## Ghi chú duyệt
 - F1–F3: người dùng duyệt từng tính năng.
 - F4–F14: người dùng cho phép làm liên tục, duyệt trước ngày 2026-11-30. Các câu hỏi mở phát sinh được chọn theo đề xuất của agent và ghi lại trong báo cáo/commit của từng tính năng.
+- F7: kiểm chứng chạm thông báo mở đúng hộp (app ở nền + đã tắt hẳn) cần development build (`npx expo run:android`) vì Expo Go Android sập khi chạm thông báo. Đã kiểm thật: thông báo hiện đúng giờ khi app ở nền.
+- F7: Android 14+ cần quyền báo thức chính xác (`SCHEDULE_EXACT_ALARM`, đã khai báo trong app.json) — chưa có bước xin quyền trong giao diện; không có thì thông báo có thể trễ tới ~1 giờ.
+- F7 E7: chạm thông báo khi đang soạn hộp hiện bỏ form không hỏi "Bỏ hộp đang soạn?".

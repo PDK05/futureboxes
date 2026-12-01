@@ -6,6 +6,13 @@ import RootLayout from '../app/_layout';
 const mockInit = jest.fn();
 
 jest.mock('@/data/init', () => ({ initDataLayer: () => mockInit() }));
+jest.mock('@/features/notifications', () => ({
+  configureForegroundNotifications: jest.fn(),
+  reconcileNotifications: jest.fn(() => Promise.resolve()),
+}));
+jest.mock('@/features/notifications/use-notification-observer', () => ({
+  useNotificationObserver: jest.fn(),
+}));
 jest.mock('expo-splash-screen', () => ({
   preventAutoHideAsync: jest.fn(() => Promise.resolve(true)),
   hideAsync: jest.fn(() => Promise.resolve()),
