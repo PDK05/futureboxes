@@ -1,5 +1,6 @@
 import { type ReactElement, type ReactNode } from 'react';
 import { render } from '@testing-library/react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const initialMetrics = {
@@ -8,7 +9,11 @@ const initialMetrics = {
 };
 
 function Providers({ children }: { children: ReactNode }) {
-  return <SafeAreaProvider initialMetrics={initialMetrics}>{children}</SafeAreaProvider>;
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider initialMetrics={initialMetrics}>{children}</SafeAreaProvider>
+    </GestureHandlerRootView>
+  );
 }
 
 /** Render có SafeAreaProvider (các thành phần giao diện dùng vùng an toàn); `rerender` giữ nguyên provider. */

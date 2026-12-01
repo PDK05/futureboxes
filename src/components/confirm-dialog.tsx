@@ -15,7 +15,16 @@ import { type IconName, ease, radius, space, useTheme } from '@/theme';
 import { AppText } from './app-text';
 import { Button } from './button';
 
-type Action = { label: string; onPress: () => void; accessibilityLabel?: string; icon?: IconName };
+type Action = {
+  label: string;
+  onPress: () => void;
+  accessibilityLabel?: string;
+  icon?: IconName;
+  /** Vô hiệu nút (vd. đang xử lý). */
+  disabled?: boolean;
+  /** Vòng quay thay chữ, giữ kích thước nút. */
+  loading?: boolean;
+};
 
 type Props = {
   visible: boolean;
@@ -114,6 +123,8 @@ export function ConfirmDialog({
               label={secondary.label}
               accessibilityLabel={secondary.accessibilityLabel}
               icon={secondary.icon}
+              disabled={secondary.disabled}
+              loading={secondary.loading}
               onPress={secondary.onPress}
               style={stacked ? undefined : styles.flex}
             />
@@ -122,6 +133,8 @@ export function ConfirmDialog({
               label={primary.label}
               accessibilityLabel={primary.accessibilityLabel}
               icon={primary.icon}
+              disabled={primary.disabled}
+              loading={primary.loading}
               onPress={primary.onPress}
               style={stacked ? undefined : styles.flex}
             />

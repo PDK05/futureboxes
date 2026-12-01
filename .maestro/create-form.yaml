@@ -34,9 +34,9 @@ appId: host.exp.exponent
 
 # Nhập nội dung và câu hỏi: lỗi tương ứng biến mất.
 - tapOn: "Viết cho chính bạn trong tương lai..."
-- inputText: "Gui ban cua mot nam sau"
+- inputText: "Ban cua mot nam sau"
 - assertNotVisible: "Hãy viết gì đó cho tương lai"
-- assertVisible: "23/2000"
+- assertVisible: "19/2000"
 - hideKeyboard
 - scrollUntilVisible:
     element: "Bạn đã đạt được mục tiêu chưa?"
@@ -64,7 +64,7 @@ appId: host.exp.exponent
 - extendedWaitUntil:
     visible: "Hộp Mục tiêu"
     timeout: 10000
-- assertVisible: "Gui ban.*sau"
+- assertVisible: "Ban cua.*sau"
 - assertVisible: "Ban da chay.*chua"
 - assertVisible: "Khi mở hộp: Có / Không"
 - assertVisible: "Sau khi khóa, bạn không thể xem, sửa hay xóa cho đến .*"
@@ -75,7 +75,7 @@ appId: host.exp.exponent
 - extendedWaitUntil:
     visible: "Tạo hộp Mục tiêu"
     timeout: 10000
-- assertVisible: "Gui ban.*sau"
+- assertVisible: "Ban cua.*sau"
 - assertVisible: "Ban da chay.*chua"
 - assertVisible: ".*mở.sau.7.ngày.*"
 
@@ -87,7 +87,7 @@ appId: host.exp.exponent
 - assertVisible: "Nội dung bạn đã nhập sẽ bị mất."
 - tapOn: "Ở lại"
 - assertNotVisible: "Bỏ hộp đang soạn?"
-- assertVisible: "Gui ban.*sau"
+- assertVisible: "Ban cua.*sau"
 - tapOn: "Quay lại"
 - extendedWaitUntil:
     visible: "Bỏ hộp đang soạn?"

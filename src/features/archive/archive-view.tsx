@@ -1,5 +1,6 @@
 import { useCallback, useRef } from 'react';
-import { ActivityIndicator, FlatList, type ListRenderItemInfo, StyleSheet, View, useWindowDimensions } from 'react-native';
+import Animated, { LinearTransition } from 'react-native-reanimated';
+import { ActivityIndicator, type ListRenderItemInfo, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
@@ -29,6 +30,8 @@ type Props = {
   onItemPress: (id: string) => void;
   /** Có thì mỗi dòng có hành động trợ năng "Xóa" (F12). Mở hộp thoại xác nhận, không xóa ngay. */
   onDeleteRequest?: (id: string) => void;
+  /** Hộp đang có hộp thoại xóa (dòng vuốt dở tự đóng khi hủy). */
+  deletePendingId?: string | null;
   onBack: () => void;
   /** "Thử lại" ở trạng thái lỗi. */
   onRetry: () => void;
@@ -50,6 +53,7 @@ export function ArchiveView({
   onEndReached,
   onItemPress,
   onDeleteRequest,
+  deletePendingId = null,
   onBack,
   onRetry,
   onCreate,
@@ -68,10 +72,17 @@ export function ArchiveView({
       const animate = index < STAGGER_ROWS && !animated.current.has(item.id);
       if (index < STAGGER_ROWS) animated.current.add(item.id);
       return (
-        <ArchiveRow item={item} index={index} animate={animate} onPress={onItemPress} onDeleteRequest={onDeleteRequest} />
+        <ArchiveRow
+          item={item}
+          index={index}
+          animate={animate}
+          onPress={onItemPress}
+          onDeleteRequest={onDeleteRequest}
+          deletePending={deletePendingId === item.id}
+        />
       );
     },
-    [onItemPress, onDeleteRequest],
+    [onItemPress, onDeleteRequest, deletePendingId],
   );
 
   const bottom = Math.max(insets.bottom, 0) + space[5];
@@ -105,7 +116,8 @@ export function ArchiveView({
           />
         </View>
       ) : (
-        <FlatList
+        <Animated.FlatList
+          itemLayoutAnimation={LinearTransition.duration(250)}
           testID="archive-list"
           data={items}
           keyExtractor={keyExtractor}

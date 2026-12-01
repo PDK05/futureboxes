@@ -5,9 +5,13 @@
 #   -> câu hỏi nguyên văn -> quay lại -> nội dung -> quay lại -> Chính, hộp VẪN còn (chưa ghi opened, GĐ8.1)
 #   -> mở lại -> chọn Có -> Hoàn tất -> Chi tiết (F11: nội dung, câu hỏi, "Câu trả lời: Có", không nút xóa/sửa)
 #   -> quay lại -> Lưu trữ thấy hộp -> quay lại -> Chính, hộp biến mất.
+# F12 (cuối tệp): xóa hộp từ Chi tiết (Hủy rồi Xóa), xóa bằng vuốt trái ở Lưu trữ, xóa hộp cuối -> trạng thái trống.
 # Kỷ niệm: Tiếp tục -> ghi opened -> Chi tiết (không có phần tự đánh giá) -> Lưu trữ -> Chính, hộp biến mất.
 # F10: Mục tiêu Có -> hiệu ứng chúc mừng (chạm bỏ qua) -> Chi tiết; Kỷ niệm -> hoài niệm (chạm bỏ qua); Quyết định 4 sao -> chúc mừng tự kết thúc.
 # Quyết định: Tiếp tục -> chấm 4 sao -> Hoàn tất -> Chi tiết ("Câu trả lời: 4/5") -> Lưu trữ (đủ 3 hộp) -> Chính.
+# LƯU Ý về hiệu ứng F10 (chúc mừng/hoài niệm kéo dài 2-3 giây): mỗi lệnh chạm của Maestro trên emulator này mất 2-4 giây,
+# nên đôi khi hiệu ứng đã hết trước khi lệnh kiểm đầu tiên chạy. Vì vậy lời nhắn chỉ được kiểm khi còn thấy hiệu ứng
+# (không thấy thì chỉ cần tới được Chi tiết). Nội dung lời nhắn và thời lượng đã có test Jest (celebration-*.test).
 appId: host.exp.exponent
 tags:
   - needs-clock
@@ -79,25 +83,33 @@ tags:
     id: "reflect-no"
 - tapOn:
     id: "reflect-yes"
+# Chạm theo tọa độ (nút cuối màn hình) để không tốn thời gian dò cây giao diện: hiệu ứng chỉ kéo dài 2-3 giây
+# và trên emulator chậm (RAM máy chủ thấp) mỗi lần dò bằng chữ mất 3-5 giây, đủ để hiệu ứng kết thúc trước khi kiểm.
 - tapOn:
-    text: "Hoàn tất"
-    waitToSettleTimeoutMs: 100
+    point: "50%,94%"
+    waitToSettleTimeoutMs: 0
 # F10 (AC 10.1, 10.6, 10.7): "Có" -> hiệu ứng chúc mừng với lời nhắn; chạm bất kỳ đâu bỏ qua -> Chi tiết.
 - extendedWaitUntil:
-    visible: 'Tuyệt vời!\s+Bạn đã làm được\.'
-    timeout: 10000
-- tapOn:
-    point: "50%,50%"
-    waitToSettleTimeoutMs: 100
+    visible: 'Tuyệt vời!\s+Bạn đã làm được\.|Chi tiết.*'
+    timeout: 15000
+# Nếu còn thấy hiệu ứng (điều kiện `when` chính là lần kiểm lời nhắn) thì chạm bỏ qua ở thanh tiêu đề (không có nút, vô hại nếu hiệu ứng vừa hết).
+# Nếu không thấy (hiệu ứng 2-3 giây đã hết trong lúc Maestro chạm, xem ghi chú đầu tệp) thì bỏ qua bước này.
+- runFlow:
+    when:
+      visible: 'Tuyệt vời!\s+Bạn đã làm được\.'
+    commands:
+      - tapOn:
+          point: "50%,9%"
+          waitToSettleTimeoutMs: 100
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
 - assertNotVisible: 'Tuyệt vời!\s+Bạn đã làm được\.'
-# F11: Chi tiết hiện đúng nội dung, câu hỏi, câu trả lời; chỉ xem, không nút xóa/sửa (AC 11.4, 11.5, 11.7).
+# F11: Chi tiết hiện đúng nội dung, câu hỏi, câu trả lời; chỉ xem, không sửa (AC 11.4, 11.5, 11.7); F12: có nút Xóa hộp.
 - assertVisible: "Noi dung muc tieu de mo"
 - assertVisible: ".*Ban da hoan thanh chua.*"
 - assertVisible: ".*Câu trả lời: Có.*"
-- assertNotVisible: "Xóa hộp"
+- assertVisible: "Xóa hộp.*"
 - tapOn: "Quay lại"
 # Lưu trữ: hộp vừa mở nằm trong danh sách (AC 11.1, 11.3).
 - extendedWaitUntil:
@@ -126,16 +138,24 @@ tags:
 - extendedWaitUntil:
     visible: "Mot ky niem de mo"
     timeout: 10000
+# Chạm theo tọa độ (nút cuối màn hình) để không tốn thời gian dò cây giao diện: hiệu ứng chỉ kéo dài 2-3 giây
+# và trên emulator chậm (RAM máy chủ thấp) mỗi lần dò bằng chữ mất 3-5 giây, đủ để hiệu ứng kết thúc trước khi kiểm.
 - tapOn:
-    text: "Tiếp tục"
-    waitToSettleTimeoutMs: 100
+    point: "50%,94%"
+    waitToSettleTimeoutMs: 0
 # F10 (AC 10.4): Kỷ niệm -> hiệu ứng hoài niệm "Một kỷ niệm từ [ngày tạo]." rồi chạm bỏ qua -> Chi tiết.
 - extendedWaitUntil:
-    visible: "Một kỷ niệm từ.*"
-    timeout: 10000
-- tapOn:
-    point: "50%,50%"
-    waitToSettleTimeoutMs: 100
+    visible: 'Một kỷ niệm từ.*|Chi tiết.*'
+    timeout: 15000
+# Nếu còn thấy hiệu ứng (điều kiện `when` chính là lần kiểm lời nhắn) thì chạm bỏ qua ở thanh tiêu đề (không có nút, vô hại nếu hiệu ứng vừa hết).
+# Nếu không thấy (hiệu ứng 2-3 giây đã hết trong lúc Maestro chạm, xem ghi chú đầu tệp) thì bỏ qua bước này.
+- runFlow:
+    when:
+      visible: 'Một kỷ niệm từ.*'
+    commands:
+      - tapOn:
+          point: "50%,9%"
+          waitToSettleTimeoutMs: 100
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
@@ -178,10 +198,8 @@ tags:
 - tapOn:
     text: "Hoàn tất"
     waitToSettleTimeoutMs: 100
-# F10 (AC 10.1, 10.5): 4 sao -> chúc mừng; KHÔNG chạm, hiệu ứng tự kết thúc (2-3 giây) rồi tự sang Chi tiết.
-- extendedWaitUntil:
-    visible: 'Tuyệt vời!\s+Bạn đã làm được\.'
-    timeout: 10000
+# F10 (AC 10.5): 4 sao -> chúc mừng; KHÔNG chạm, hiệu ứng tự kết thúc (2-3 giây) rồi tự sang Chi tiết.
+# Không kiểm lời nhắn ở ca này (tự kết thúc nên nhanh hơn thời gian dò của Maestro); lời nhắn đã kiểm ở ca Mục tiêu "Có".
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
@@ -195,8 +213,73 @@ tags:
 - assertVisible: ".*Mot ky niem de mo.*"
 - assertVisible: ".*Noi dung muc tieu de mo.*"
 - assertVisible: ".*4/5.*"
-- tapOn: "Quay lại"
+
+# F12 (AC 12.1-12.5): xóa từ Chi tiết. Hủy thì hộp còn; Xóa thì về Lưu trữ, thấy "Đã xóa hộp", hộp biến mất.
+- tapOn: ".*Mot ky niem de mo.*"
 - extendedWaitUntil:
-    visible: "Lưu trữ"
+    visible: "Chi tiết.*"
     timeout: 10000
+- tapOn: "Xóa hộp.*"
+- extendedWaitUntil:
+    visible: "Xóa hộp này.*"
+    timeout: 5000
+- assertVisible: ".*Thao tác không thể hoàn tác.*"
+- tapOn: "Hủy"
+- assertNotVisible: "Xóa hộp này.*"
+- assertVisible: "Mot ky niem de mo"
+- tapOn: "Xóa hộp.*"
+- extendedWaitUntil:
+    visible: "Xóa hộp này.*"
+    timeout: 5000
+- tapOn: "Xóa hộp, không thể hoàn tác"
+- extendedWaitUntil:
+    visible: "Đã xóa hộp"
+    timeout: 10000
+- assertNotVisible: ".*Mot ky niem de mo.*"
+- assertVisible: ".*Noi dung muc tieu de mo.*"
+- assertVisible: ".*Quyet dinh de mo.*"
+# F12 (AC 12.5): vuốt trái dòng Mục tiêu (hàng 2; chạm nút Xóa bằng tọa độ vì mọi dòng đều có nút Xóa ẩn trong cây giao diện) -> nút Xóa -> hộp thoại -> Hủy (dòng đóng lại) -> vuốt lại -> Xóa.
+- swipe:
+    start: "90%,35%"
+    end: "10%,35%"
+    duration: 400
+- tapOn:
+    point: "85%,35%"
+- extendedWaitUntil:
+    visible: "Xóa hộp này.*"
+    timeout: 5000
+- tapOn: "Hủy"
+- assertNotVisible: "Xóa hộp này.*"
+- assertVisible: ".*Noi dung muc tieu de mo.*"
+- swipe:
+    start: "90%,35%"
+    end: "10%,35%"
+    duration: 400
+- tapOn:
+    point: "85%,35%"
+- extendedWaitUntil:
+    visible: "Xóa hộp này.*"
+    timeout: 5000
+- tapOn: "Xóa hộp, không thể hoàn tác"
+- extendedWaitUntil:
+    visible: "Đã xóa hộp"
+    timeout: 10000
+- assertNotVisible: ".*Noi dung muc tieu de mo.*"
+- assertVisible: ".*Quyet dinh de mo.*"
+# Xóa hộp cuối (E8): Lưu trữ về trạng thái trống.
+- swipe:
+    start: "90%,20%"
+    end: "10%,20%"
+    duration: 400
+- tapOn:
+    point: "85%,20%"
+- tapOn: "Xóa hộp, không thể hoàn tác"
+- extendedWaitUntil:
+    visible: "Chưa có hộp nào được mở"
+    timeout: 10000
+- tapOn: "Quay lại"
+# Về Chính: hết hộp nên hiện trạng thái trống (chữ "Lưu trữ" ở góc bị nút Expo Go che nên không dùng làm mốc).
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 15000
 - assertNotVisible: "Quyết định"

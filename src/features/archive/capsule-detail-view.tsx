@@ -11,6 +11,7 @@ import { PhotoThumb } from '@/components/photo-thumb';
 import { PhotoViewer } from '@/components/photo-viewer';
 import { ScreenHeader } from '@/components/screen-header';
 import { Skeleton } from '@/components/skeleton';
+import { Toast } from '@/components/toast';
 import { TypeIcon } from '@/components/type-icon';
 import type { CapsuleType, EpochMs, Rating } from '@/domain/capsule';
 import { formatDateOnly } from '@/domain/format-date';
@@ -52,13 +53,16 @@ type Props = {
   onDelete?: () => void;
   /** "Thử lại" ở lỗi đọc dữ liệu (mặc định như nút quay lại). */
   onRetryLoad?: () => void;
+  /** Thông báo ngắn (vd. "Không xóa được, hãy thử lại"); đổi `nonce` để hiện lại cùng câu. */
+  notice?: { text: string; nonce: number } | null;
+  onDismissNotice?: () => void;
 };
 
 /**
  * F11: màn Chi tiết hộp đã mở (capsule-detail.md), thành phần trình bày thuần. Chỉ xem: không có điều khiển sửa
  * câu trả lời (AC 11.7). Không đọc dữ liệu, không điều hướng.
  */
-export function CapsuleDetailView({ status, capsule, entrance = 'list', onBack, onDelete, onRetryLoad }: Props) {
+export function CapsuleDetailView({ status, capsule, entrance = 'list', onBack, onDelete, onRetryLoad, notice = null, onDismissNotice }: Props) {
   const theme = useTheme();
   let body: ReactNode;
   if (status === 'error') {
@@ -81,6 +85,7 @@ export function CapsuleDetailView({ status, capsule, entrance = 'list', onBack, 
     <View style={[styles.root, { backgroundColor: theme.color.bg.base }]}>
       <ScreenHeader variant="back" title={vi.detail.title} onBack={onBack} />
       {body}
+      <Toast message={notice?.text ?? null} nonce={notice?.nonce} onDismiss={onDismissNotice ?? (() => {})} />
     </View>
   );
 }

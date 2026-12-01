@@ -8,6 +8,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
@@ -67,7 +68,7 @@ export default function RootLayout() {
 
   if (state === 'ready') {
     return (
-      <>
+      <GestureHandlerRootView style={styles.root}>
         <StatusBar style="light" />
         <Stack
           screenOptions={{
@@ -82,7 +83,7 @@ export default function RootLayout() {
         </Stack>
         {/* F10: lớp phủ hiệu ứng ăn mừng, phủ lên mọi màn khi `showCelebration` được gọi. */}
         <CelebrationHost />
-      </>
+      </GestureHandlerRootView>
     );
   }
 
@@ -123,6 +124,7 @@ export default function RootLayout() {
 }
 
 const styles = StyleSheet.create({
+  root: { flex: 1 },
   container: {
     flex: 1,
     alignItems: 'center',

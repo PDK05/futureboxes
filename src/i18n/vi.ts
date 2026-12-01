@@ -225,6 +225,18 @@ export const vi = {
     loading: 'Đang tải',
     loadingMore: 'Đang tải thêm',
   },
+  // F12: xóa hộp (dialog-delete-capsule.md).
+  deleteCapsule: {
+    title: 'Xóa hộp này?',
+    message: 'Thao tác không thể hoàn tác.',
+    photoNote: 'Ảnh của hộp cũng sẽ bị xóa khỏi máy.',
+    cancel: 'Hủy',
+    confirm: 'Xóa',
+    confirmA11y: 'Xóa hộp, không thể hoàn tác',
+    deleting: 'Đang xóa',
+    done: 'Đã xóa hộp',
+    error: 'Không xóa được, hãy thử lại',
+  },
   detail: {
     title: 'Chi tiết hộp',
     contentLabel: 'Nội dung',

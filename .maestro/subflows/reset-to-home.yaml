@@ -7,8 +7,18 @@ appId: host.exp.exponent
 ---
 # Chờ tới khi thấy tấm giới thiệu của Expo Go (Continue) hoặc app (Lưu trữ, Quay lại, Đóng), bất kể trạng thái khởi đầu.
 - extendedWaitUntil:
-    visible: "Continue|Lưu trữ|Quay lại|Đóng"
+    visible: "Continue|Lưu trữ|Quay lại|Đóng|Something went wrong"
     timeout: 90000
+# Khởi động nguội đôi khi Expo Go báo "Something went wrong" (tải gói JS quá hạn khi máy chủ thiếu RAM):
+# mở lại cùng đường dẫn để tải lại.
+- runFlow:
+    when:
+      visible: "Something went wrong"
+    commands:
+      - openLink: exp://10.0.2.2:8081
+      - extendedWaitUntil:
+          visible: "Continue|Lưu trữ|Quay lại|Đóng"
+          timeout: 120000
 - runFlow:
     when:
       visible: "Continue"

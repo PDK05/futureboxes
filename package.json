@@ -71,6 +71,9 @@
       "<rootDir>/design/"
     ],
     "resolver": "react-native-reanimated/jest/resolver",
+    "setupFiles": [
+      "<rootDir>/node_modules/react-native-gesture-handler/jestSetup.js"
+    ],
     "setupFilesAfterEnv": [
       "<rootDir>/test/setup.ts"
     ]

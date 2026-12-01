@@ -15,6 +15,8 @@ export interface UseArchive {
   onEndReached: () => void;
   /** "Thử lại": hiện khung chờ rồi tải lại. */
   reload: () => void;
+  /** F12: gỡ hộp đã xóa khỏi danh sách đang hiện, không tải lại (dòng biến mất có hoạt ảnh). */
+  removeItem: (id: string) => void;
 }
 
 interface Data {
@@ -74,6 +76,10 @@ export function useArchive(): UseArchive {
     void load();
   }, [load]);
 
+  const removeItem = useCallback((id: string) => {
+    setData((prev) => ({ ...prev, items: prev.items.filter((i) => i.id !== id) }));
+  }, []);
+
   const onEndReached = useCallback(() => {
     const { status, nextCursor } = latest.current;
     if (status !== 'ready' || nextCursor === null || moreRunning.current) return;
@@ -96,5 +102,5 @@ export function useArchive(): UseArchive {
       });
   }, []);
 
-  return { status: data.status, items: data.items, loadingMore, onEndReached, reload };
+  return { status: data.status, items: data.items, loadingMore, onEndReached, reload, removeItem };
 }
