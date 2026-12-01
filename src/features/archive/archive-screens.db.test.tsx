@@ -230,12 +230,11 @@ describe('CapsuleDetailScreen (DB thật)', () => {
     expect(router.navigate).not.toHaveBeenCalled();
   });
 
-  it('hộp không tồn tại: không hiện nội dung, về Lưu trữ kèm thông báo (E10)', async () => {
+  it('hộp không tồn tại: lùi về Lưu trữ bên dưới, không đẩy thêm Lưu trữ (E10)', async () => {
     await open(99);
-    await waitFor(() => expect(router.navigate).toHaveBeenCalled());
-    expect(router.navigate).toHaveBeenCalledWith(
-      expect.objectContaining({ pathname: '/archive', params: expect.objectContaining({ notice: 'open-error' }) }),
-    );
+    await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(router.push).not.toHaveBeenCalled();
   });
 
   it('nút quay lại về Lưu trữ', async () => {

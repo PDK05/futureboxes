@@ -1,7 +1,6 @@
-# F2/F14: Màn hình Chính khi chưa có hộp nào -> trạng thái trống; nút "Tạo hộp" dẫn tới màn chọn loại (đang là màn giữ chỗ).
+# F2/F14: Màn hình Chính khi chưa có hộp nào -> trạng thái trống; nút "Tạo hộp" dẫn tới màn chọn loại (AC 14.1, 14.4).
+# Sau đó Lưu trữ trống (AC 14.2) và nút "Tạo hộp thời gian" cũng dẫn tới màn chọn loại (AC 14.4). CHƯA CHẠY (F14, để đợt E2E cuối).
 # clearState xóa dữ liệu Expo Go (gồm DB SQLite của app) để bảo đảm trạng thái trống.
-# GIỚI HẠN: chưa tạo được hộp qua UI (F4/F5 chưa có) nên chưa có flow cho lưới hộp/đếm ngược/chạm thẻ;
-# các phần đó được kiểm bằng Jest + DB thật (src/features/home/*.test.tsx). Bổ sung khi F5 xong.
 appId: host.exp.exponent
 ---
 - clearState
@@ -14,6 +13,19 @@ appId: host.exp.exponent
 - assertVisible: "Viết một lời nhắn cho chính bạn trong tương lai."
 - assertVisible: "Lưu trữ"
 - tapOn: "Tạo hộp"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000
+- back
+- extendedWaitUntil:
+    visible: "Tạo hộp thời gian đầu tiên"
+    timeout: 10000
+- tapOn: "Lưu trữ"
+- extendedWaitUntil:
+    visible: "Chưa có hộp nào được mở"
+    timeout: 10000
+- assertVisible: "Hộp sẽ xuất hiện ở đây sau khi bạn mở."
+- tapOn: "Tạo hộp thời gian"
 - extendedWaitUntil:
     visible: "Chọn loại hộp"
     timeout: 10000

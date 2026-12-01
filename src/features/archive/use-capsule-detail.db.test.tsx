@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { DAY, T0, createMigratedDb, photo, record, uuid } from '../../../test/helpers';
 import type { NodeSqliteAdapter } from '../../../test/sqlite-adapter';
 import { createCapsule } from '@/data/capsule-repository';
+import { clearPostedArchiveNotice, usePostedArchiveNotice } from './archive-notice-store';
 import { useCapsuleDetail } from './use-capsule-detail';
 
 const mockDb: { db: NodeSqliteAdapter | null; fail: Error | null } = { db: null, fail: null };
@@ -48,10 +49,15 @@ beforeEach(async () => {
   mockNow.value = NOW;
   mockUri.fn = (p: string) => `file:///doc/${p}`;
   jest.clearAllMocks();
+  jest.mocked(router.canGoBack).mockReturnValue(true);
+  clearPostedArchiveNotice();
 });
 afterEach(() => db.close());
 
 const noticeCall = () => jest.mocked(router.navigate).mock.calls[0]?.[0] as { pathname: string; params: Record<string, string> };
+
+/** Hook Chi tiết kèm đọc thông báo đã gửi cho Lưu trữ (E10 gửi qua kho trong bộ nhớ). */
+const withPostedNotice = (id: string) => () => ({ detail: useCapsuleDetail(id), posted: usePostedArchiveNotice() });
 
 describe('useCapsuleDetail: hộp opened (AC 11.4, 11.5)', () => {
   it('Mục tiêu trả lời Có: đủ nội dung, ngày, câu hỏi, câu trả lời; không điều hướng đi', async () => {
@@ -131,22 +137,35 @@ describe('useCapsuleDetail: hộp opened (AC 11.4, 11.5)', () => {
 });
 
 describe('useCapsuleDetail: hộp không xem được (E10, GĐ11.2)', () => {
-  it('hộp không tồn tại: về Lưu trữ kèm thông báo "Không mở được hộp"', async () => {
-    const { result } = await renderHook(() => useCapsuleDetail(uuid(99)));
-    await waitFor(() => expect(router.navigate).toHaveBeenCalled());
-    expect(noticeCall()).toMatchObject({ pathname: '/archive', params: { notice: 'open-error' } });
-    expect(result.current.status).toBe('loading');
-    expect(result.current.capsule).toBeNull();
+  it('hộp không tồn tại: lùi về Lưu trữ bên dưới kèm "Không mở được hộp", không navigate thêm Lưu trữ', async () => {
+    const { result } = await renderHook(withPostedNotice(uuid(99)));
+    await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
+    expect(result.current.posted?.text).toBe('Không mở được hộp');
+    expect(router.navigate).not.toHaveBeenCalled();
+    expect(router.push).not.toHaveBeenCalled();
+    expect(router.replace).not.toHaveBeenCalled();
+    expect(result.current.detail.status).toBe('loading');
+    expect(result.current.detail.capsule).toBeNull();
   });
 
-  it('lỗi đọc DB: về Lưu trữ kèm thông báo, không kẹt ở đang tải', async () => {
+  it('mở thẳng Chi tiết (không có màn bên dưới): thay bằng Lưu trữ, vẫn có thông báo', async () => {
+    jest.mocked(router.canGoBack).mockReturnValue(false);
+    const { result } = await renderHook(withPostedNotice(uuid(99)));
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/archive'));
+    expect(result.current.posted?.text).toBe('Không mở được hộp');
+    expect(router.back).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
+  });
+
+  it('lỗi đọc DB: lùi về Lưu trữ kèm thông báo, không kẹt ở đang tải', async () => {
     mockDb.fail = new Error('disk');
-    await renderHook(() => useCapsuleDetail(uuid(1)));
-    await waitFor(() => expect(router.navigate).toHaveBeenCalled());
-    expect(noticeCall().params.notice).toBe('open-error');
+    const { result } = await renderHook(withPostedNotice(uuid(1)));
+    await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
+    expect(result.current.posted?.text).toBe('Không mở được hộp');
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 
-  it('hộp bị xóa giữa lúc đọc: về Lưu trữ kèm thông báo', async () => {
+  it('hộp bị xóa giữa lúc đọc: lùi về Lưu trữ kèm thông báo', async () => {
     await seedOpened(1);
     const original = db.getFirstAsync.bind(db);
     let calls = 0;
@@ -155,9 +174,10 @@ describe('useCapsuleDetail: hộp không xem được (E10, GĐ11.2)', () => {
       if (calls > 1) return Promise.resolve(null); // lần đọc đầy đủ: hộp đã biến mất
       return (original as (...a: unknown[]) => Promise<never>)(sql, ...rest);
     }) as typeof db.getFirstAsync);
-    await renderHook(() => useCapsuleDetail(uuid(1)));
-    await waitFor(() => expect(router.navigate).toHaveBeenCalled());
-    expect(noticeCall().params.notice).toBe('open-error');
+    const { result } = await renderHook(withPostedNotice(uuid(1)));
+    await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
+    expect(result.current.posted?.text).toBe('Không mở được hộp');
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 
   it('hộp ready: sang Mở hộp như F7/F8, không lộ nội dung', async () => {

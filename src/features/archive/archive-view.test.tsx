@@ -1,9 +1,19 @@
 import { screen, userEvent } from '@testing-library/react-native';
+import { AccessibilityInfo } from 'react-native';
 
 import type { ArchiveItem } from '@/domain/capsule';
 import { renderWithProviders } from '../../../test/render';
 import { MOCK_ARCHIVE_ITEMS } from './archive-fixtures';
 import { ArchiveView } from './archive-view';
+
+const baseProps = {
+  status: 'ready' as const,
+  items: MOCK_ARCHIVE_ITEMS,
+  onItemPress: jest.fn(),
+  onBack: jest.fn(),
+  onRetry: jest.fn(),
+  onCreate: jest.fn(),
+};
 
 async function setup(over: Partial<React.ComponentProps<typeof ArchiveView>> = {}) {
   const props = {
@@ -110,5 +120,26 @@ describe('ArchiveView: trạng thái', () => {
   it('thông báo ngắn hiện khi có notice', async () => {
     await setup({ notice: { text: 'Đã xóa hộp', nonce: 1 } });
     expect(screen.getByText('Đã xóa hộp')).toBeOnTheScreen();
+  });
+});
+
+describe('ArchiveView: báo trình đọc khi hết hộp (F14, archive.md mục 7)', () => {
+  let announce: jest.SpyInstance;
+  beforeEach(() => {
+    announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    announce.mockClear();
+  });
+
+  it('danh sách có hộp rồi thành trống: báo "Chưa có hộp nào được mở" đúng một lần', async () => {
+    const { rerender } = await renderWithProviders(<ArchiveView {...baseProps} items={[MOCK_ARCHIVE_ITEMS[0]]} />);
+    expect(announce).not.toHaveBeenCalled();
+    await rerender(<ArchiveView {...baseProps} items={[]} />);
+    expect(announce).toHaveBeenCalledTimes(1);
+    expect(announce).toHaveBeenCalledWith('Chưa có hộp nào được mở');
+  });
+
+  it('vào thẳng trạng thái trống (chưa từng có hộp trong phiên): không báo thêm', async () => {
+    await renderWithProviders(<ArchiveView {...baseProps} items={[]} />);
+    expect(announce).not.toHaveBeenCalled();
   });
 });

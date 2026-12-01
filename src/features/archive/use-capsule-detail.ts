@@ -6,7 +6,8 @@ import { toAbsoluteUri } from '@/data/photo-storage';
 import type { Capsule } from '@/domain/capsule';
 import { navigateToTarget } from '@/features/notifications/use-notification-observer';
 import { nowMs } from '@/lib/clock';
-import { ARCHIVE_NOTICE_OPEN_ERROR } from './archive-notice';
+import { vi } from '@/i18n/vi';
+import { postArchiveNotice } from './archive-notice-store';
 import type { CapsuleDetailContent } from './capsule-detail-view';
 import { resolveDetailEntry, toDetailContent } from './detail-model';
 
@@ -16,9 +17,15 @@ export interface UseCapsuleDetail {
   onBack: () => void;
 }
 
-/** E10: về Lưu trữ (đã nằm dưới trong ngăn xếp; chưa có thì thêm vào) kèm thông báo ngắn. */
+/**
+ * E10: về Lưu trữ kèm thông báo ngắn. Lưu trữ luôn nằm ngay dưới Chi tiết (mở từ danh sách hoặc `navigateToTarget`),
+ * nên lùi một bước; `router.navigate('/archive', params)` sẽ đẩy thêm một Lưu trữ lên trên Chi tiết (cùng lỗi F12).
+ * Thông báo gửi qua kho trong bộ nhớ, không qua tham số route. Không có lịch sử (mở thẳng) thì thay bằng Lưu trữ.
+ */
 function leaveToArchive(): void {
-  router.navigate({ pathname: '/archive', params: { notice: ARCHIVE_NOTICE_OPEN_ERROR, n: String(Date.now()) } });
+  postArchiveNotice(vi.detail.loadError);
+  if (router.canGoBack()) router.back();
+  else router.replace('/archive');
 }
 
 /**

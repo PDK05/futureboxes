@@ -1,6 +1,6 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import Animated, { LinearTransition } from 'react-native-reanimated';
-import { ActivityIndicator, type ListRenderItemInfo, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, type ListRenderItemInfo, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
@@ -87,6 +87,14 @@ export function ArchiveView({
 
   const bottom = Math.max(insets.bottom, 0) + space[5];
   const isEmpty = status === 'ready' && items.length === 0;
+
+  // Xóa hộp cuối cùng: danh sách biến mất nên báo trình đọc màn hình câu của khối trống (archive.md mục 7).
+  const hadItems = useRef(false);
+  useEffect(() => {
+    if (status !== 'ready') return;
+    if (hadItems.current && items.length === 0) AccessibilityInfo.announceForAccessibility(vi.archive.emptyTitle);
+    hadItems.current = items.length > 0;
+  }, [status, items.length]);
 
   return (
     <View style={[styles.root, { backgroundColor: theme.color.bg.base }]}>
