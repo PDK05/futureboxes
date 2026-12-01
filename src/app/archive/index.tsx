@@ -1,6 +1,3 @@
-import { PlaceholderScreen } from '@/components/placeholder-screen';
+import { ArchiveScreen } from '@/features/archive/archive-screen';
 
-// MÀN GIỮ CHỖ: Lưu trữ sẽ làm ở F11.
-export default function ArchivePlaceholder() {
-  return <PlaceholderScreen title="Lưu trữ" />;
-}
+export default ArchiveScreen;

@@ -197,8 +197,44 @@ export const vi = {
     next: 'Ảnh sau',
     loadError: 'Không tải được ảnh',
   },
-  // Màn giữ chỗ tạm cho route chưa làm (không thuộc copy.md, chỉ dùng tới khi F3/F8/F11 xong).
-  placeholder: {
-    message: 'Màn hình này đang được xây dựng.',
+  // F11: Lưu trữ và Chi tiết hộp (archive.md, capsule-detail.md, copy.md).
+  archive: {
+    title: 'Lưu trữ',
+    boxLabel: (type: string) => `Hộp ${type}`,
+    createdOn: (date: string) => `Tạo ngày ${date}`,
+    openedOn: (date: string) => `Mở ngày ${date}`,
+    answerA11y: (spoken: string) => `Câu trả lời: ${spoken}`,
+    rowHint: 'Chạm để xem chi tiết',
+    rowA11y: (box: string, created: string, opened: string, answer: string | null, preview: string) =>
+      `${box}. ${created}. ${opened}. ${answer ? `${answer}. ` : ''}${preview ? `${preview}. ` : ''}Chạm để xem chi tiết.`,
+    deleteAction: 'Xóa',
+    emptyTitle: 'Chưa có hộp nào được mở',
+    emptyMessage: 'Hộp sẽ xuất hiện ở đây sau khi bạn mở.',
+    create: 'Tạo hộp thời gian',
+    errorTitle: 'Không tải được Lưu trữ',
+    retry: 'Thử lại',
+    loading: 'Đang tải',
+    loadingMore: 'Đang tải thêm',
+  },
+  detail: {
+    title: 'Chi tiết hộp',
+    contentLabel: 'Nội dung',
+    photosLabel: 'Ảnh',
+    reflectionLabel: 'Tự đánh giá',
+    answerPrefix: 'Câu trả lời',
+    answerYes: 'Câu trả lời: Có',
+    answerNo: 'Câu trả lời: Không',
+    answerStars: (n: number) => `Câu trả lời: ${n}/5`,
+    answerStarsA11y: (n: number) => `${n} trên 5 sao`,
+    noAnswer: 'Chưa có câu trả lời',
+    reflectionA11y: (question: string, answer: string) => `Câu hỏi: ${question} ${answer}.`,
+    openedOn: (date: string) => `Mở ngày ${date}`,
+    delete: 'Xóa hộp',
+    deleteA11y: 'Xóa hộp, sẽ hỏi xác nhận',
+    summaryA11y: (type: string, created: string, opened: string, waited: string) =>
+      `Hộp ${type}. ${created}. ${opened}. ${waited}.`,
+    loadError: 'Không mở được hộp',
+    loadErrorMessage: 'Hãy thử lại sau ít phút.',
+    loading: 'Đang tải hộp',
   },
 } as const;

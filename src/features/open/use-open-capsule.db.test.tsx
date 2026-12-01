@@ -90,7 +90,7 @@ describe('vào màn Mở hộp (AC 8.1, E1-E3)', () => {
     db.raw.prepare("UPDATE capsules SET status='opened', opened_at=?, reflection_answer=1 WHERE id=?").run(NOW - 1, uuid(1));
     const { result } = await renderHook(() => useOpenCapsule(uuid(1)));
     await waitFor(() =>
-      expect(router.push).toHaveBeenCalledWith({ pathname: '/archive/[id]', params: { id: uuid(1) } }),
+      expect(router.push).toHaveBeenCalledWith({ pathname: '/archive/[id]', params: { id: uuid(1), entrance: 'celebration' } }),
     );
     expect(router.push).toHaveBeenCalledWith('/archive');
     expect(result.current.status).toBe('loading');
@@ -138,14 +138,14 @@ describe('"Tiếp tục" (AC 8.6, GĐ8.1)', () => {
     await act(async () => result.current.onContinue());
     expect(result.current.continueState).toBe('saving');
     await waitFor(() =>
-      expect(router.push).toHaveBeenCalledWith({ pathname: '/archive/[id]', params: { id: uuid(1) } }),
+      expect(router.push).toHaveBeenCalledWith({ pathname: '/archive/[id]', params: { id: uuid(1), entrance: 'celebration' } }),
     );
     expect(row(1)).toMatchObject({ status: 'opened', opened_at: NOW, reflection_answer: null });
     expect(Notifications.cancelScheduledNotificationAsync).toHaveBeenCalledWith(`capsule-${uuid(1)}`);
     expect(router.dismissAll).toHaveBeenCalled();
     expect(jest.mocked(router.push).mock.calls.map((c) => c[0])).toEqual([
       '/archive',
-      { pathname: '/archive/[id]', params: { id: uuid(1) } },
+      { pathname: '/archive/[id]', params: { id: uuid(1), entrance: 'celebration' } },
     ]);
   });
 
@@ -183,7 +183,7 @@ describe('"Tiếp tục" (AC 8.6, GĐ8.1)', () => {
     failing = false;
     await act(async () => result.current.onContinue()); // "Thử lại"
     await waitFor(() =>
-      expect(router.push).toHaveBeenCalledWith({ pathname: '/archive/[id]', params: { id: uuid(1) } }),
+      expect(router.push).toHaveBeenCalledWith({ pathname: '/archive/[id]', params: { id: uuid(1), entrance: 'celebration' } }),
     );
     expect(row(1)?.status).toBe('opened');
   });

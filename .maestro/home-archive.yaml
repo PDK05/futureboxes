@@ -1,4 +1,4 @@
-# F2 AC 2.8: nút "Lưu trữ" ở thanh tiêu đề dẫn tới màn Lưu trữ (đang là màn giữ chỗ, sẽ làm ở F11).
+# F2 AC 2.8 + F11: nút "Lưu trữ" ở thanh tiêu đề dẫn tới màn Lưu trữ (trống hoặc có hộp đã mở tùy dữ liệu còn lại), quay lại về Màn Chính.
 appId: host.exp.exponent
 ---
 - launchApp:
@@ -12,6 +12,11 @@ appId: host.exp.exponent
 - tapOn:
     point: "78%,9%"
 - extendedWaitUntil:
-    visible: "Màn hình này đang được xây dựng."
-    timeout: 10000
+    visible: "Chưa có hộp nào được mở|.*Mở ngày.*"
+    timeout: 15000
 - assertVisible: "Quay lại"
+- tapOn: "Quay lại"
+# Về Màn Chính: nút Quay lại của Lưu trữ biến mất.
+- extendedWaitUntil:
+    notVisible: "Quay lại"
+    timeout: 10000

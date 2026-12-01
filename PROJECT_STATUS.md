@@ -36,7 +36,7 @@
 | F8 Open Capsule | ✅ | ✅ (497 test) | ✅ open-capsule (cần đổi giờ emulator: `npm run test:e2e:open`) | ✅ duyệt trước |
 | F9 Reflection Response | ✅ | ✅ (543 test) | ✅ open-capsule mở rộng: Mục tiêu Có, Kỷ niệm, Quyết định 4 sao (`npm run test:e2e:open`) | ✅ duyệt trước |
 | F10 Celebration Effects | ☐ | ☐ | ☐ | ☐ |
-| F11 Archive/History | ☐ | ☐ | ☐ | ☐ |
+| F11 Archive/History | ✅ | ✅ (634 test) | ✅ home-archive (Lưu trữ mới) + open-capsule mở rộng: Chi tiết đúng nội dung/câu trả lời, Lưu trữ thấy hộp (`npm run test:e2e:open`) | ✅ duyệt trước |
 | F12 Delete Opened Capsule | ☐ | ☐ | ☐ | ☐ |
 | F13 Onboarding | ☐ | ☐ | ☐ | ☐ |
 | F14 Empty States | ☐ | ☐ | ☐ | ☐ |
@@ -56,4 +56,7 @@
 - F8 E2E: `open-capsule.yaml` (tag `needs-clock`, bị `npm run test:e2e` bỏ qua) cần hộp đã tới giờ nên chạy qua `npm run test:e2e:open`: tạo 2 hộp "1 tuần", đẩy giờ emulator lên 8 ngày, chạy flow, luôn khôi phục giờ (finally). Flow phải dùng `launchApp: stopApp: false` + `openLink` (stopApp true làm Expo Go dừng ở màn danh sách).
 - F9: `useReflect` (`src/features/reflect/use-reflect.ts`) ghi câu trả lời + `opened` + `opened_at` bằng một `openCapsule`, rồi `cancelCapsuleNotification`, rồi điểm nối F10 `playCelebrationEffect(answer)` (`src/features/reflect/celebration.ts`, hiện trống), rồi Chính > Lưu trữ > Chi tiết. F10 chỉ cần thay thân `celebration.ts`; phát hiệu ứng sau khi đã ghi nên bỏ qua/tắt app không mất dữ liệu.
 - F9 quyết định: vào route `reflect` với Kỷ niệm thì chuyển về màn Mở hộp (F8 tự xử lý Kỷ niệm); hộp bị mở ở nơi khác giữa lúc đang ở màn thì không ghi đè, không phát hiệu ứng, sang Chi tiết; lỗi ghi giữ `saving` -> `error` + Thử lại và cho thoát lại. Chặn back Android/vuốt iOS khi đang ghi bằng `usePreventRemove` (expo-router).
-- F9 việc để sau: màn Chi tiết (`/archive/[id]`) vẫn là giữ chỗ (F11), nên E2E mới kiểm "đến Chi tiết", chưa kiểm hiển thị câu trả lời. Hiệu ứng theo câu trả lời (F10) chưa có. E5/E12 (app bị tắt giữa hiệu ứng) chỉ có thể kiểm khi F10 có hiệu ứng thật.
+- F9 việc để sau: (đã xong ở F11: Chi tiết thật, E2E kiểm câu trả lời). Hiệu ứng theo câu trả lời (F10) chưa có. E5/E12 (app bị tắt giữa hiệu ứng) chỉ có thể kiểm khi F10 có hiệu ứng thật.
+- F11: `useArchive` (`src/features/archive/use-archive.ts`) đọc `getArchivePage` (con trỏ, trang 20), tải thêm khi cuộn, tải lại ngầm khi focus (lấy lại đủ số hộp đã tải, lỗi ngầm giữ danh sách cũ). `useCapsuleDetail` chỉ cho hộp `opened` xem; `ready`/`locked` điều hướng như F7/F8; không còn hoặc lỗi đọc -> `router.navigate('/archive', { notice: 'open-error', n })` và Lưu trữ hiện "Không mở được hộp" (E10).
+- F11 quyết định: `navigateToTarget('archive-detail')` (F8 Kỷ niệm, F9, thông báo F7) thêm tham số route `entrance=celebration`; vào từ danh sách không có tham số (`list`). `CapsuleDetailView.onDelete` thành tùy chọn: không truyền thì ẩn nút "Xóa hộp" (F12 truyền vào). `ArchiveView.onDeleteRequest` cũng chưa truyền. Đã xóa `placeholder-screen.tsx` và `vi.placeholder`; dữ liệu mẫu `archive-mock.ts` đổi thành `archive-fixtures.ts` chỉ dùng cho test giao diện.
+- F11 việc để sau: F12 nối `onDelete`/`onDeleteRequest` và thông báo "Đã xóa hộp" (đặt qua tham số `notice` của `/archive`, thêm giá trị mới vào `archive-notice.ts`). Chưa xem tay trên emulator với ảnh thật (hộp có 1-3 ảnh, ảnh hỏng); test ảnh mới ở mức đơn vị. Test màn hình tích hợp phải mock `PhotoViewer` (react-native-gesture-handler báo lỗi Worklets web khi đóng môi trường Jest).

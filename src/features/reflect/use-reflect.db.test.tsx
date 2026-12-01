@@ -55,7 +55,7 @@ async function seed(n: number, unlockInDays: number, over = {}) {
 const homeParams = () =>
   (jest.mocked(router.navigate).mock.calls[0]?.[0] as { params: Record<string, string> } | undefined)?.params;
 const detailPushed = (n: number) =>
-  expect(router.push).toHaveBeenCalledWith({ pathname: '/archive/[id]', params: { id: uuid(n) } });
+  expect(router.push).toHaveBeenCalledWith({ pathname: '/archive/[id]', params: { id: uuid(n), entrance: 'celebration' } });
 const writeCount = (spy: jest.SpyInstance) =>
   spy.mock.calls.filter(([sql]) => String(sql).includes("SET status = 'opened'")).length;
 
@@ -144,7 +144,7 @@ describe('"Hoàn tất" ghi đúng cột (AC 9.5)', () => {
     expect(mockDisable).toHaveBeenCalled();
     expect(jest.mocked(router.push).mock.calls.map((c) => c[0])).toEqual([
       '/archive',
-      { pathname: '/archive/[id]', params: { id: uuid(1) } },
+      { pathname: '/archive/[id]', params: { id: uuid(1), entrance: 'celebration' } },
     ]);
     expect(router.dismissAll).toHaveBeenCalled();
   });

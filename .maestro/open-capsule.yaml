@@ -3,9 +3,10 @@
 # rồi khôi phục giờ (nên `npm run test:e2e` bỏ qua tệp này qua tag needs-clock).
 # Mục tiêu: thẻ Sẵn sàng -> hoạt ảnh mở hộp (chạm bỏ qua) -> nội dung -> Tiếp tục -> màn tự đánh giá (F9)
 #   -> câu hỏi nguyên văn -> quay lại -> nội dung -> quay lại -> Chính, hộp VẪN còn (chưa ghi opened, GĐ8.1)
-#   -> mở lại -> chọn Có -> Hoàn tất -> Chi tiết (F11, giữ chỗ) -> quay lại -> Lưu trữ -> quay lại -> Chính, hộp biến mất.
-# Kỷ niệm: Tiếp tục -> ghi opened -> Chi tiết -> quay lại hai lần -> Chính, hộp biến mất.
-# Quyết định: Tiếp tục -> chấm 4 sao -> Hoàn tất -> Chi tiết -> quay lại hai lần -> Chính, hộp biến mất.
+#   -> mở lại -> chọn Có -> Hoàn tất -> Chi tiết (F11: nội dung, câu hỏi, "Câu trả lời: Có", không nút xóa/sửa)
+#   -> quay lại -> Lưu trữ thấy hộp -> quay lại -> Chính, hộp biến mất.
+# Kỷ niệm: Tiếp tục -> ghi opened -> Chi tiết (không có phần tự đánh giá) -> Lưu trữ -> Chính, hộp biến mất.
+# Quyết định: Tiếp tục -> chấm 4 sao -> Hoàn tất -> Chi tiết ("Câu trả lời: 4/5") -> Lưu trữ (đủ 3 hộp) -> Chính.
 appId: host.exp.exponent
 tags:
   - needs-clock
@@ -81,10 +82,17 @@ tags:
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
+# F11: Chi tiết hiện đúng nội dung, câu hỏi, câu trả lời; chỉ xem, không nút xóa/sửa (AC 11.4, 11.5, 11.7).
+- assertVisible: "Noi dung muc tieu de mo"
+- assertVisible: ".*Ban da hoan thanh chua.*"
+- assertVisible: ".*Câu trả lời: Có.*"
+- assertNotVisible: "Xóa hộp"
 - tapOn: "Quay lại"
+# Lưu trữ: hộp vừa mở nằm trong danh sách (AC 11.1, 11.3).
 - extendedWaitUntil:
-    visible: "Màn hình này đang được xây dựng."
+    visible: ".*Noi dung muc tieu de mo.*"
     timeout: 10000
+- assertVisible: ".*Mở ngày.*"
 - tapOn: "Quay lại"
 - extendedWaitUntil:
     visible: "Lưu trữ"
@@ -111,10 +119,15 @@ tags:
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
+- assertVisible: "Mot ky niem de mo"
+# Kỷ niệm không có phần tự đánh giá (AC 11.5).
+- assertNotVisible: ".*Câu trả lời.*"
 - tapOn: "Quay lại"
+# Hộp mới mở nằm trên hộp Mục tiêu (AC 11.2): cả hai cùng hiện.
 - extendedWaitUntil:
-    visible: "Màn hình này đang được xây dựng."
+    visible: ".*Mot ky niem de mo.*"
     timeout: 10000
+- assertVisible: ".*Noi dung muc tieu de mo.*"
 - tapOn: "Quay lại"
 - extendedWaitUntil:
     visible: "Lưu trữ"
@@ -146,10 +159,16 @@ tags:
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
+- assertVisible: "Quyet dinh de mo"
+- assertVisible: ".*Câu trả lời: 4/5.*"
 - tapOn: "Quay lại"
+# Lưu trữ đủ 3 hộp, mỗi dòng có đoạn đầu; dòng Quyết định kèm "4/5".
 - extendedWaitUntil:
-    visible: "Màn hình này đang được xây dựng."
+    visible: ".*Quyet dinh de mo.*"
     timeout: 10000
+- assertVisible: ".*Mot ky niem de mo.*"
+- assertVisible: ".*Noi dung muc tieu de mo.*"
+- assertVisible: ".*4/5.*"
 - tapOn: "Quay lại"
 - extendedWaitUntil:
     visible: "Lưu trữ"

@@ -87,7 +87,7 @@ describe('navigateToTarget', () => {
   it('đã mở: ngăn xếp Chính, Lưu trữ, Chi tiết', () => {
     navigateToTarget({ kind: 'archive-detail', id: 'c1' });
     expect(R.push).toHaveBeenNthCalledWith(1, '/archive');
-    expect(R.push).toHaveBeenNthCalledWith(2, { pathname: '/archive/[id]', params: { id: 'c1' } });
+    expect(R.push).toHaveBeenNthCalledWith(2, { pathname: '/archive/[id]', params: { id: 'c1', entrance: 'celebration' } });
   });
   it('Chính kèm lời nhắn', () => {
     navigateToTarget({ kind: 'home', notice: 'gone' });

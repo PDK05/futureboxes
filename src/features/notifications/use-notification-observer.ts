@@ -21,7 +21,8 @@ export function navigateToTarget(target: NotificationTarget): void {
       return;
     case 'archive-detail':
       router.push('/archive');
-      router.push({ pathname: '/archive/[id]', params: { id: target.id } });
+      // `entrance=celebration`: Chi tiết hiện lần lượt như sau hiệu ứng (vào từ F8/F9/thông báo, không từ danh sách).
+      router.push({ pathname: '/archive/[id]', params: { id: target.id, entrance: 'celebration' } });
       return;
     case 'home':
       router.navigate({
