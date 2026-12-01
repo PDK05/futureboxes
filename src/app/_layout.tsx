@@ -6,7 +6,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import * as SystemUI from 'expo-system-ui';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -18,6 +18,14 @@ import { vi } from '@/i18n/vi';
 import { CelebrationHost } from '@/features/celebration/celebration-host';
 import { configureForegroundNotifications, reconcileNotifications } from '@/features/notifications';
 import { useNotificationObserver } from '@/features/notifications/use-notification-observer';
+import {
+  resolveOnboardingDone,
+  wasLaunchedFromCapsuleNotification,
+} from '@/features/onboarding/launch-gate';
+import {
+  OnboardingContext,
+  useBypassOnboardingOnNotification,
+} from '@/features/onboarding/onboarding-state';
 import { darkTheme, space } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
@@ -36,12 +44,26 @@ export default function RootLayout() {
   const fontsSettled = fontsLoaded || fontError !== null;
 
   const [state, setState] = useState<LaunchState>('loading');
+  const [onboardingDone, setOnboardingDone] = useState(false);
+  const markOnboardingDone = useCallback(() => setOnboardingDone(true), []);
+  const onboarding = useMemo(
+    () => ({ done: onboardingDone, markDone: markOnboardingDone }),
+    [onboardingDone, markOnboardingDone],
+  );
+  useBypassOnboardingOnNotification(state === 'ready' && !onboardingDone, markOnboardingDone);
   // Chỉ xử lý chạm thông báo khi dữ liệu đã sẵn sàng (F7: chờ F1 xong).
   useNotificationObserver(state === 'ready');
 
   const start = useCallback(() => {
     initDataLayer()
-      .then(() => {
+      .then(({ onboardingCompleted }) => {
+        // F1 bước 6: thông báo ưu tiên hơn cờ giới thiệu (F13 E3).
+        setOnboardingDone(
+          resolveOnboardingDone({
+            completed: onboardingCompleted,
+            launchedFromNotification: wasLaunchedFromCapsuleNotification(),
+          }),
+        );
         setState('ready');
         // F1/F7: đối soát lịch thông báo ở nền, không chặn giao diện.
         void reconcileNotifications();
@@ -70,17 +92,33 @@ export default function RootLayout() {
     return (
       <GestureHandlerRootView style={styles.root}>
         <StatusBar style="light" />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            animation: 'slide_from_right',
-            contentStyle: { backgroundColor: darkTheme.color.bg.base },
-          }}>
-          {/* F3: hiện từ dưới lên như tấm phủ (select-type.md mục 4). */}
-          <Stack.Screen name="create/type" options={{ animation: 'slide_from_bottom' }} />
-          {/* F5: màn khóa hộp mờ vào, không vuốt quay lại (đang ghi dữ liệu). */}
-          <Stack.Screen name="create/locking" options={{ animation: 'fade', gestureEnabled: false }} />
-        </Stack>
+        <OnboardingContext.Provider value={onboarding}>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              animation: 'slide_from_right',
+              contentStyle: { backgroundColor: darkTheme.color.bg.base },
+            }}>
+            {/* F13: chỉ có khi chưa xem giới thiệu; mờ vào, không vuốt quay lại. Xong thì bị gỡ khỏi lịch sử. */}
+            <Stack.Protected guard={!onboardingDone} redirectTo="/">
+              <Stack.Screen name="onboarding" options={{ animation: 'fade', gestureEnabled: false }} />
+            </Stack.Protected>
+            {/* Mọi route còn lại chỉ vào được sau giới thiệu; chưa xong thì về giới thiệu. */}
+            <Stack.Protected guard={onboardingDone} redirectTo="/onboarding">
+              <Stack.Screen name="index" />
+              <Stack.Screen name="archive/index" />
+              <Stack.Screen name="archive/[id]" />
+              <Stack.Screen name="capsule/[id]/open" />
+              <Stack.Screen name="capsule/[id]/reflect" />
+              {/* F3: hiện từ dưới lên như tấm phủ (select-type.md mục 4). */}
+              <Stack.Screen name="create/type" options={{ animation: 'slide_from_bottom' }} />
+              <Stack.Screen name="create/form" />
+              <Stack.Screen name="create/preview" />
+              {/* F5: màn khóa hộp mờ vào, không vuốt quay lại (đang ghi dữ liệu). */}
+              <Stack.Screen name="create/locking" options={{ animation: 'fade', gestureEnabled: false }} />
+            </Stack.Protected>
+          </Stack>
+        </OnboardingContext.Provider>
         {/* F10: lớp phủ hiệu ứng ăn mừng, phủ lên mọi màn khi `showCelebration` được gọi. */}
         <CelebrationHost />
       </GestureHandlerRootView>

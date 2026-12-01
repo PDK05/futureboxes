@@ -1,0 +1,81 @@
+# F13: giới thiệu lần đầu. CHƯA CHẠY (E2E để cuối; không bật emulator ở đợt này).
+# Dòng 1: clearState -> hiện giới thiệu 4 trang -> Tiếp tới trang cuối -> Bắt đầu -> Màn hình Chính.
+# Dòng 2: mở lại app -> vào thẳng Màn hình Chính (không hiện lại giới thiệu).
+# Dòng 3: clearState -> Bỏ qua ở trang 1 -> Màn hình Chính.
+# Không dùng reset-to-home (nó tự bỏ qua giới thiệu); phần đóng tấm giới thiệu Expo Go được lặp lại ở đây.
+appId: host.exp.exponent
+---
+- clearState
+- launchApp
+- openLink: exp://10.0.2.2:8081
+- extendedWaitUntil:
+    visible: "Continue|Hộp thời gian là gì\?"
+    timeout: 90000
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+      - extendedWaitUntil:
+          visible: "Open DevTools"
+          timeout: 10000
+      - back
+      - extendedWaitUntil:
+          notVisible: "Open DevTools"
+          timeout: 10000
+- extendedWaitUntil:
+    visible: "Hộp thời gian là gì\?"
+    timeout: 60000
+- assertVisible: "Bỏ qua"
+- assertVisible: "Tiếp"
+- tapOn: "Tiếp"
+- extendedWaitUntil:
+    visible: "Bốn loại hộp thời gian"
+    timeout: 10000
+- tapOn: "Tiếp"
+- extendedWaitUntil:
+    visible: "Khóa, đếm ngược và nhận thông báo"
+    timeout: 10000
+- tapOn: "Tiếp"
+- extendedWaitUntil:
+    visible: "Dữ liệu chỉ lưu trên máy"
+    timeout: 10000
+- assertVisible: "Bắt đầu"
+- tapOn: "Bắt đầu"
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 30000
+- assertNotVisible: "Dữ liệu chỉ lưu trên máy"
+# Nút Back không đưa về giới thiệu (đã gỡ khỏi lịch sử).
+- back
+# Mở lại app: vào thẳng Màn hình Chính.
+- launchApp:
+    stopApp: false
+- openLink: exp://10.0.2.2:8081
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 60000
+- assertNotVisible: "Hộp thời gian là gì\?"
+# Dòng 3: Bỏ qua.
+- clearState
+- launchApp
+- openLink: exp://10.0.2.2:8081
+- extendedWaitUntil:
+    visible: "Continue|Hộp thời gian là gì\?"
+    timeout: 90000
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+      - extendedWaitUntil:
+          visible: "Open DevTools"
+          timeout: 10000
+      - back
+- extendedWaitUntil:
+    visible: "Hộp thời gian là gì\?"
+    timeout: 60000
+- tapOn: "Bỏ qua"
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 30000

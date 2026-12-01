@@ -3,6 +3,7 @@ import type { NodeSqliteAdapter } from '../../test/sqlite-adapter';
 import { createCapsule, getCapsuleStatusInfo } from './capsule-repository';
 import { initDataLayer } from './init';
 import { cleanOrphanPhotoDirectories } from './photo-storage';
+import * as settings from './settings-repository';
 import { markOnboardingCompleted } from './settings-repository';
 
 const mockHolder: { db: NodeSqliteAdapter | null; fail: Error | null } = { db: null, fail: null };
@@ -41,6 +42,11 @@ describe('initDataLayer', () => {
   it('báo đã xem giới thiệu khi cờ đã ghi (AC 13.4)', async () => {
     await markOnboardingCompleted();
     expect(await initDataLayer(T0)).toEqual({ onboardingCompleted: true });
+  });
+
+  it('lỗi đọc cờ giới thiệu coi như chưa xem, không làm khởi động lỗi (F13 E2)', async () => {
+    jest.spyOn(settings, 'isOnboardingCompleted').mockRejectedValueOnce(new Error('read'));
+    expect(await initDataLayer(T0)).toEqual({ onboardingCompleted: false });
   });
 
   it('khởi chạy dọn ảnh thừa ở nền với hàm đọc tập id', async () => {

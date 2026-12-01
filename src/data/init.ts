@@ -18,7 +18,8 @@ export interface DataLayerState {
 export async function initDataLayer(now: number = Date.now()): Promise<DataLayerState> {
   await dbReady();
   await syncReadyStatus(now);
-  const onboardingCompleted = await isOnboardingCompleted();
+  // Lỗi đọc cờ coi như chưa xem (F13 E2): hiện giới thiệu còn hơn chặn khởi động.
+  const onboardingCompleted = await isOnboardingCompleted().catch(() => false);
 
   void cleanOrphanPhotoDirectories(getStoredCapsuleIds).catch(() => undefined);
 

@@ -258,4 +258,35 @@ export const vi = {
     loadErrorMessage: 'Hãy thử lại sau ít phút.',
     loading: 'Đang tải hộp',
   },
+  onboarding: {
+    skip: 'Bỏ qua',
+    skipA11y: 'Bỏ qua phần giới thiệu',
+    next: 'Tiếp',
+    start: 'Bắt đầu',
+    pageLabel: (page: number, total: number, title: string) => `Trang ${page} trên ${total}: ${title}`,
+    pages: [
+      {
+        title: 'Hộp thời gian là gì?',
+        description:
+          'Viết một lời nhắn cho chính bạn trong tương lai. Hộp được khóa lại và chỉ mở khi đến đúng ngày bạn chọn.',
+        illustrationA11y: 'Hình một chiếc hộp đóng, bên cạnh có lịch và đồng hồ',
+      },
+      {
+        title: 'Bốn loại hộp thời gian',
+        description: 'Cảm xúc, Mục tiêu, Kỷ niệm và Quyết định: mỗi loại có cách nhìn lại riêng khi bạn mở hộp.',
+        illustrationA11y: 'Hình bốn loại hộp: Cảm xúc, Mục tiêu, Kỷ niệm và Quyết định',
+      },
+      {
+        title: 'Khóa, đếm ngược và nhận thông báo',
+        description: 'Sau khi khóa, bạn không thể xem, sửa hay xóa. Khi đến giờ, ứng dụng sẽ báo để bạn mở hộp.',
+        illustrationA11y: 'Hình hộp có ổ khóa, đồng hồ cát đếm ngược và chuông thông báo',
+      },
+      {
+        title: 'Dữ liệu chỉ lưu trên máy',
+        description:
+          'Mọi hộp được lưu ngay trên điện thoại này và dùng được khi không có Internet. Nếu bạn gỡ ứng dụng, toàn bộ hộp thời gian sẽ mất.',
+        illustrationA11y: 'Hình điện thoại có khiên bảo vệ, không có đám mây',
+      },
+    ],
+  },
 } as const;
