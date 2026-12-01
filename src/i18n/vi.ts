@@ -174,6 +174,22 @@ export const vi = {
     loadError: 'Không mở được hộp',
     loadErrorMessage: 'Hãy thử lại sau ít phút.',
   },
+  // F9: Tự đánh giá (copy.md mục "Tự đánh giá").
+  reflection: {
+    questionLabel: 'Câu hỏi bạn đã đặt',
+    defaultQuestion: 'Kết quả có như bạn mong đợi không?',
+    defaultQuestionRating: 'Quyết định này đúng đến mức nào?',
+    yes: 'Có',
+    no: 'Không',
+    yesNoA11y: (label: string, selected: boolean) => `${label}, ${selected ? 'đã chọn' : 'chưa chọn'}`,
+    lowest: 'Thấp nhất',
+    highest: 'Cao nhất',
+    ratingGroupA11y: 'Chấm điểm từ 1 đến 5',
+    ratingA11y: (n: number) => `${n} trên 5`,
+    done: 'Hoàn tất',
+    saveError: 'Không lưu được câu trả lời',
+    retry: 'Thử lại',
+  },
   photoViewer: {
     counter: (i: number, total: number) => `${i} / ${total}`,
     pageA11y: (i: number, total: number) => `Ảnh ${i} trên ${total}`,

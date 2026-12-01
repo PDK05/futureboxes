@@ -1,4 +1,4 @@
-# Chuẩn bị cho open-capsule.yaml (F8): xóa dữ liệu rồi tạo + khóa 2 hộp "1 tuần": một Mục tiêu (có câu hỏi) và một Kỷ niệm.
+# Chuẩn bị cho open-capsule.yaml (F8): xóa dữ liệu rồi tạo + khóa 3 hộp "1 tuần": một Mục tiêu (Có/Không), một Kỷ niệm (không câu hỏi) và một Quyết định (chấm sao).
 # KHÔNG chạy riêng: scripts/e2e-open.ps1 chạy tệp này, đẩy giờ emulator lên 8 ngày, rồi chạy open-capsule.yaml.
 # Dữ liệu nhập dùng chữ không dấu (inputText không gõ được tiếng Việt có dấu trên Android).
 appId: host.exp.exponent
@@ -99,5 +99,48 @@ appId: host.exp.exponent
 - extendedWaitUntil:
     visible: "Lưu trữ"
     timeout: 30000
+- assertVisible: "Kỷ niệm"
+- assertVisible: "Mục tiêu"
+
+# Hộp 3: Quyết định (chấm điểm 1-5, F9).
+- tapOn: "Tạo hộp"
+- extendedWaitUntil:
+    visible: "Chọn loại hộp"
+    timeout: 10000
+- tapOn: "Ghi nhận quyết định quan trọng để đánh giá sau"
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Tạo hộp Quyết định"
+    timeout: 10000
+- tapOn: "Viết cho chính bạn trong tương lai..."
+- inputText: "Quyet dinh de mo"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Quyết định này đúng đến mức nào?"
+- tapOn: "Quyết định này đúng đến mức nào?"
+- inputText: "Quyet dinh nay dung den muc nao"
+- hideKeyboard
+- tapOn: "Chưa chọn"
+- extendedWaitUntil:
+    visible: "1 tuần"
+    timeout: 10000
+- tapOn: "1 tuần"
+- tapOn: "Xong"
+- extendedWaitUntil:
+    visible: ".*mở.sau.7.ngày.*"
+    timeout: 10000
+- tapOn: "Xem trước"
+- extendedWaitUntil:
+    visible: "Khóa hộp"
+    timeout: 10000
+- tapOn: "Khóa hộp"
+- extendedWaitUntil:
+    visible: "Khóa hộp này?"
+    timeout: 10000
+- tapOn: "Khóa"
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 30000
+- assertVisible: "Quyết định"
 - assertVisible: "Kỷ niệm"
 - assertVisible: "Mục tiêu"

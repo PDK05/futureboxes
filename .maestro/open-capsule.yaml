@@ -1,9 +1,11 @@
-# F8: Mở hộp. Nửa sau của kịch bản; cần 2 hộp "1 tuần" (Mục tiêu, Kỷ niệm) đã tới giờ mở.
+# F8 + F9: Mở hộp và Tự đánh giá. Nửa sau của kịch bản; cần 3 hộp "1 tuần" (Mục tiêu, Kỷ niệm, Quyết định) đã tới giờ mở.
 # KHÔNG chạy riêng: scripts/e2e-open.ps1 chạy subflows/open-prepare.yaml, đẩy giờ emulator lên 8 ngày, chạy tệp này
 # rồi khôi phục giờ (nên `npm run test:e2e` bỏ qua tệp này qua tag needs-clock).
-# Mục tiêu: thẻ Sẵn sàng -> hoạt ảnh mở hộp (chạm bỏ qua) -> nội dung -> Tiếp tục -> màn tự đánh giá (F9, giữ chỗ)
-#   -> quay lại -> nội dung -> quay lại -> Màn hình Chính, hộp VẪN còn (chưa ghi opened, GĐ8.1).
-# Kỷ niệm: Tiếp tục -> ghi opened -> màn Chi tiết (F11, giữ chỗ) -> quay lại -> Lưu trữ -> quay lại -> Chính, hộp biến mất.
+# Mục tiêu: thẻ Sẵn sàng -> hoạt ảnh mở hộp (chạm bỏ qua) -> nội dung -> Tiếp tục -> màn tự đánh giá (F9)
+#   -> câu hỏi nguyên văn -> quay lại -> nội dung -> quay lại -> Chính, hộp VẪN còn (chưa ghi opened, GĐ8.1)
+#   -> mở lại -> chọn Có -> Hoàn tất -> Chi tiết (F11, giữ chỗ) -> quay lại -> Lưu trữ -> quay lại -> Chính, hộp biến mất.
+# Kỷ niệm: Tiếp tục -> ghi opened -> Chi tiết -> quay lại hai lần -> Chính, hộp biến mất.
+# Quyết định: Tiếp tục -> chấm 4 sao -> Hoàn tất -> Chi tiết -> quay lại hai lần -> Chính, hộp biến mất.
 appId: host.exp.exponent
 tags:
   - needs-clock
@@ -31,11 +33,20 @@ tags:
     timeout: 10000
 # Một dòng: "Tạo ngày 01/12/2026  •  Đã chờ 8 ngày." (AC 8.5).
 - assertVisible: "Tạo ngày.*Đã chờ 8 ngày.*"
-- assertVisible: "Tiếp tục"
 - tapOn: "Tiếp tục"
+# F9: câu hỏi nguyên văn (AC 9.1), hai nút Có/Không (AC 9.2).
 - extendedWaitUntil:
-    visible: "Tự đánh giá.*"
+    visible: "Câu hỏi bạn đã đặt"
     timeout: 10000
+- assertVisible: "Ban da hoan thanh chua"
+- assertVisible:
+    id: "reflect-yes"
+- assertVisible:
+    id: "reflect-no"
+# AC 9.4: chưa chọn thì "Hoàn tất" vô hiệu, chạm không có tác dụng.
+- tapOn: "Hoàn tất"
+- assertVisible: "Câu hỏi bạn đã đặt"
+# E3: quay lại -> nội dung -> quay lại -> Chính; hộp VẪN còn.
 - tapOn: "Quay lại"
 - extendedWaitUntil:
     visible: "Noi dung muc tieu de mo"
@@ -45,6 +56,43 @@ tags:
     visible: "Lưu trữ"
     timeout: 10000
 - assertVisible: "Mục tiêu"
+# Mở lại, trả lời Có (đổi ý Không -> Có, E2), Hoàn tất.
+- tapOn: "Mục tiêu"
+- extendedWaitUntil:
+    visible: "Tiếp tục|Bỏ qua hoạt ảnh|Đang mở hộp"
+    timeout: 20000
+- runFlow:
+    when:
+      notVisible: "Noi dung muc tieu de mo"
+    commands:
+      - tapOn: "Bỏ qua hoạt ảnh"
+- extendedWaitUntil:
+    visible: "Noi dung muc tieu de mo"
+    timeout: 10000
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Câu hỏi bạn đã đặt"
+    timeout: 10000
+- tapOn:
+    id: "reflect-no"
+- tapOn:
+    id: "reflect-yes"
+- tapOn: "Hoàn tất"
+- extendedWaitUntil:
+    visible: "Chi tiết.*"
+    timeout: 15000
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Màn hình này đang được xây dựng."
+    timeout: 10000
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 10000
+# Hộp Mục tiêu đã mở nên biến mất khỏi Màn hình Chính (AC 10.7).
+- assertNotVisible: "Mục tiêu"
+- assertVisible: "Kỷ niệm"
+- assertVisible: "Quyết định"
 
 # Kỷ niệm: mở, Tiếp tục -> ghi opened -> Chi tiết.
 - tapOn: "Kỷ niệm"
@@ -71,6 +119,39 @@ tags:
 - extendedWaitUntil:
     visible: "Lưu trữ"
     timeout: 10000
-# Hộp Kỷ niệm đã mở nên biến mất khỏi Màn hình Chính (AC 10.7); Mục tiêu còn.
 - assertNotVisible: "Kỷ niệm"
-- assertVisible: "Mục tiêu"
+- assertVisible: "Quyết định"
+
+# Quyết định: chấm 4 sao (AC 9.3) rồi Hoàn tất.
+- tapOn: "Quyết định"
+- extendedWaitUntil:
+    visible: "Tiếp tục|Bỏ qua hoạt ảnh|Đang mở hộp"
+    timeout: 20000
+- runFlow:
+    when:
+      notVisible: "Quyet dinh de mo"
+    commands:
+      - tapOn: "Bỏ qua hoạt ảnh"
+- extendedWaitUntil:
+    visible: "Quyet dinh de mo"
+    timeout: 10000
+- tapOn: "Tiếp tục"
+- extendedWaitUntil:
+    visible: "Câu hỏi bạn đã đặt"
+    timeout: 10000
+- assertVisible: "Quyet dinh nay dung den muc nao"
+- tapOn:
+    id: "reflect-star-4"
+- tapOn: "Hoàn tất"
+- extendedWaitUntil:
+    visible: "Chi tiết.*"
+    timeout: 15000
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Màn hình này đang được xây dựng."
+    timeout: 10000
+- tapOn: "Quay lại"
+- extendedWaitUntil:
+    visible: "Lưu trữ"
+    timeout: 10000
+- assertNotVisible: "Quyết định"
