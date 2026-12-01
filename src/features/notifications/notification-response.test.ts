@@ -123,3 +123,40 @@ describe('xử lý phản hồi chạm thông báo (AC 7.5, E1-E6)', () => {
     expect(navigate).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('nhường chỗ cho hiệu ứng F10 (E11)', () => {
+  it('có hiệu ứng đang phát: gỡ hiệu ứng TRƯỚC khi điều hướng, thông báo vẫn xử lý bình thường', async () => {
+    const order: string[] = [];
+    const navigate = jest.fn(() => order.push('navigate'));
+    const preempt = jest.fn(() => {
+      order.push('preempt');
+      return true;
+    });
+    const process = createResponseProcessor({ now: () => NOW, navigate, clear: jest.fn(), dismiss: () => Promise.resolve(), preempt });
+    await process(response({ capsuleId: 'c1' }));
+    expect(order).toEqual(['preempt', 'navigate']);
+    expect(navigate).toHaveBeenCalledWith({ kind: 'open', id: 'c1' });
+  });
+
+  it('phản hồi trùng/không phải chạm mặc định không gỡ hiệu ứng', async () => {
+    const preempt = jest.fn(() => false);
+    const process = createResponseProcessor({ now: () => NOW, navigate: jest.fn(), clear: jest.fn(), dismiss: () => Promise.resolve(), preempt });
+    await process(response({ capsuleId: 'c1' }, { action: 'dismiss' }));
+    await process(null);
+    expect(preempt).not.toHaveBeenCalled();
+    const r = response({ capsuleId: 'c1' });
+    await process(r);
+    await process(r);
+    expect(preempt).toHaveBeenCalledTimes(1);
+  });
+
+  it('lỗi đọc dữ liệu (về Chính) cũng gỡ hiệu ứng trước khi điều hướng', async () => {
+    mockInfo.mockRejectedValue(new Error('db'));
+    const preempt = jest.fn(() => false);
+    const navigate = jest.fn();
+    const process = createResponseProcessor({ now: () => NOW, navigate, clear: jest.fn(), dismiss: () => Promise.resolve(), preempt });
+    await process(response({ capsuleId: 'c1' }));
+    expect(preempt).toHaveBeenCalledTimes(1);
+    expect(navigate).toHaveBeenCalledWith({ kind: 'home', notice: null });
+  });
+});

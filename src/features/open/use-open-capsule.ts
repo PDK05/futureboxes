@@ -97,8 +97,9 @@ export function useOpenCapsule(id: string): UseOpenCapsule {
     (async () => {
       await openCapsule(id, null, nowMs());
       await cancelCapsuleNotification(id);
-      await playNostalgiaEffect();
-      if (mounted.current) navigateToTarget({ kind: 'archive-detail', id });
+      const effect = await playNostalgiaEffect(current.createdAt);
+      // E11: chạm thông báo hộp khác lúc đang xem hiệu ứng đã điều hướng rồi; không đè sang Chi tiết hộp này.
+      if (mounted.current && effect !== 'preempted') navigateToTarget({ kind: 'archive-detail', id });
     })().catch(() => {
       saving.current = false;
       if (mounted.current) setContinueState('error');

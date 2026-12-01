@@ -175,6 +175,15 @@ export const vi = {
     loadErrorMessage: 'Hãy thử lại sau ít phút.',
   },
   // F9: Tự đánh giá (copy.md mục "Tự đánh giá").
+  celebration: {
+    cheer: 'Tuyệt vời! Bạn đã làm được.',
+    neutral: 'Mọi trải nghiệm đều đáng giá.',
+    encourage: 'Không sao cả, bạn đã dũng cảm nhìn lại.',
+    nostalgia: (date: string) => `Một kỷ niệm từ ${date}.`,
+    nostalgiaNoDate: 'Một kỷ niệm của bạn.',
+    skipHint: 'Chạm để bỏ qua',
+    continue: 'Tiếp tục',
+  },
   reflection: {
     questionLabel: 'Câu hỏi bạn đã đặt',
     defaultQuestion: 'Kết quả có như bạn mong đợi không?',

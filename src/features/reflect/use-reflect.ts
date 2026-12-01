@@ -83,9 +83,11 @@ export function useReflect(id: string): UseReflect {
       (async () => {
         const outcome = submitOutcome(await openCapsule(id, answer, nowMs()));
         await cancelCapsuleNotification(id);
-        if (outcome.kind === 'celebrate') await playCelebrationEffect(answer);
+        const effect = outcome.kind === 'celebrate' ? await playCelebrationEffect(answer) : 'done';
         if (!mounted.current) return;
         disablePrevention();
+        // E11: chạm thông báo hộp khác lúc đang xem hiệu ứng đã điều hướng rồi; không đè sang Chi tiết hộp này.
+        if (effect === 'preempted') return;
         navigateToTarget({ kind: 'archive-detail', id });
       })().catch((error: unknown) => {
         const outcome = submitFailure(error);

@@ -14,6 +14,7 @@ import { Button } from '@/components/button';
 import { SchemaTooNewError } from '@/data/migrations';
 import { initDataLayer } from '@/data/init';
 import { vi } from '@/i18n/vi';
+import { CelebrationHost } from '@/features/celebration/celebration-host';
 import { configureForegroundNotifications, reconcileNotifications } from '@/features/notifications';
 import { useNotificationObserver } from '@/features/notifications/use-notification-observer';
 import { darkTheme, space } from '@/theme';
@@ -79,6 +80,8 @@ export default function RootLayout() {
           {/* F5: màn khóa hộp mờ vào, không vuốt quay lại (đang ghi dữ liệu). */}
           <Stack.Screen name="create/locking" options={{ animation: 'fade', gestureEnabled: false }} />
         </Stack>
+        {/* F10: lớp phủ hiệu ứng ăn mừng, phủ lên mọi màn khi `showCelebration` được gọi. */}
+        <CelebrationHost />
       </>
     );
   }

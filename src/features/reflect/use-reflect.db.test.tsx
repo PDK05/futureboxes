@@ -20,7 +20,7 @@ jest.mock('@/data/photo-storage', () => ({
   toAbsoluteUri: (p: string) => `file:///doc/${p}`,
 }));
 jest.mock('@/lib/clock', () => ({ nowMs: () => mockNow.value }));
-jest.mock('./celebration', () => ({ playCelebrationEffect: jest.fn(() => Promise.resolve()) }));
+jest.mock('./celebration', () => ({ playCelebrationEffect: jest.fn(() => Promise.resolve('done')) }));
 jest.mock('expo-router', () => ({
   router: {
     canGoBack: jest.fn(() => true),
@@ -152,7 +152,7 @@ describe('"Hoàn tất" ghi đúng cột (AC 9.5)', () => {
   it('đang ghi: saving + chặn thoát (back Android, vuốt iOS); xong thì tắt chặn rồi mới điều hướng', async () => {
     await seed(1, 5);
     let release: () => void = () => undefined;
-    jest.mocked(playCelebrationEffect).mockImplementationOnce(() => new Promise<void>((r) => (release = r)));
+    jest.mocked(playCelebrationEffect).mockImplementationOnce(() => new Promise<'done'>((r) => (release = () => r('done'))));
     const { result } = await ready(1);
     expect(usePreventRemove).toHaveBeenLastCalledWith(false);
     await act(async () => result.current.onSubmit(true));
@@ -164,6 +164,17 @@ describe('"Hoàn tất" ghi đúng cột (AC 9.5)', () => {
     await act(async () => release());
     await waitFor(() => detailPushed(1));
     expect(mockDisable.mock.invocationCallOrder[0]).toBeLessThan(jest.mocked(router.push).mock.invocationCallOrder[0]);
+  });
+
+  it('E11: hiệu ứng bị nhường cho thông báo hộp khác: đã ghi opened, bỏ chặn thoát, KHÔNG điều hướng sang Chi tiết', async () => {
+    await seed(1, 5);
+    jest.mocked(playCelebrationEffect).mockResolvedValueOnce('preempted');
+    const { result } = await ready(1);
+    await act(async () => result.current.onSubmit(true));
+    await waitFor(() => expect(mockDisable).toHaveBeenCalled());
+    expect(row(1)).toMatchObject({ status: 'opened', reflection_answer: 1 });
+    expect(router.push).not.toHaveBeenCalled();
+    expect(router.dismissAll).not.toHaveBeenCalled();
   });
 
   it('chạm đúp: chỉ ghi một lần', async () => {

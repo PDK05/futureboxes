@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 
 import { getCapsuleStatusInfo, syncReadyStatus } from '@/data/capsule-repository';
 import type { EpochMs } from '@/domain/capsule';
+import { preemptCelebration } from '@/features/celebration/celebration-store';
 import { capsuleIdFromData, resolveNotificationTarget, type NotificationTarget } from './resolve-target';
 
 /** Khóa nhận diện một phản hồi để không xử lý hai lần (E5). */
@@ -42,6 +43,8 @@ export interface ResponseProcessorDeps {
   navigate?: (target: NotificationTarget) => void;
   clear?: () => void;
   dismiss?: (identifier: string) => Promise<void>;
+  /** Nhường chỗ cho hiệu ứng đang phát (F10, E11) trước khi điều hướng. */
+  preempt?: () => boolean;
 }
 
 /**
@@ -53,6 +56,7 @@ export function createResponseProcessor(deps: ResponseProcessorDeps = {}) {
   const navigate = deps.navigate ?? navigateToTarget;
   const clear = deps.clear ?? (() => Notifications.clearLastNotificationResponse());
   const dismiss = deps.dismiss ?? ((id) => Notifications.dismissNotificationAsync(id));
+  const preempt = deps.preempt ?? preemptCelebration;
   const handled = new Set<string>();
 
   return async function process(response: Notifications.NotificationResponse | null | undefined): Promise<void> {
@@ -71,6 +75,9 @@ export function createResponseProcessor(deps: ResponseProcessorDeps = {}) {
         target = { kind: 'home', notice: null };
       }
     }
+    // E11: đang xem hiệu ứng của hộp vừa mở thì gỡ hiệu ứng, hook F8/F9 không điều hướng đè (hộp đó đã ghi nhận).
+    // Nhường một nhịp để hook F9 bỏ chặn thoát (`usePreventRemove`) trước khi `dismissAll`, nếu không màn tự đánh giá cản việc gỡ.
+    if (preempt()) await new Promise<void>((resolve) => setTimeout(resolve, 0));
     navigate(target);
     try {
       clear();

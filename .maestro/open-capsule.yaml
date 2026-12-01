@@ -6,6 +6,7 @@
 #   -> mở lại -> chọn Có -> Hoàn tất -> Chi tiết (F11: nội dung, câu hỏi, "Câu trả lời: Có", không nút xóa/sửa)
 #   -> quay lại -> Lưu trữ thấy hộp -> quay lại -> Chính, hộp biến mất.
 # Kỷ niệm: Tiếp tục -> ghi opened -> Chi tiết (không có phần tự đánh giá) -> Lưu trữ -> Chính, hộp biến mất.
+# F10: Mục tiêu Có -> hiệu ứng chúc mừng (chạm bỏ qua) -> Chi tiết; Kỷ niệm -> hoài niệm (chạm bỏ qua); Quyết định 4 sao -> chúc mừng tự kết thúc.
 # Quyết định: Tiếp tục -> chấm 4 sao -> Hoàn tất -> Chi tiết ("Câu trả lời: 4/5") -> Lưu trữ (đủ 3 hộp) -> Chính.
 appId: host.exp.exponent
 tags:
@@ -78,10 +79,20 @@ tags:
     id: "reflect-no"
 - tapOn:
     id: "reflect-yes"
-- tapOn: "Hoàn tất"
+- tapOn:
+    text: "Hoàn tất"
+    waitToSettleTimeoutMs: 100
+# F10 (AC 10.1, 10.6, 10.7): "Có" -> hiệu ứng chúc mừng với lời nhắn; chạm bất kỳ đâu bỏ qua -> Chi tiết.
+- extendedWaitUntil:
+    visible: 'Tuyệt vời!\s+Bạn đã làm được\.'
+    timeout: 10000
+- tapOn:
+    point: "50%,50%"
+    waitToSettleTimeoutMs: 100
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
+- assertNotVisible: 'Tuyệt vời!\s+Bạn đã làm được\.'
 # F11: Chi tiết hiện đúng nội dung, câu hỏi, câu trả lời; chỉ xem, không nút xóa/sửa (AC 11.4, 11.5, 11.7).
 - assertVisible: "Noi dung muc tieu de mo"
 - assertVisible: ".*Ban da hoan thanh chua.*"
@@ -115,7 +126,16 @@ tags:
 - extendedWaitUntil:
     visible: "Mot ky niem de mo"
     timeout: 10000
-- tapOn: "Tiếp tục"
+- tapOn:
+    text: "Tiếp tục"
+    waitToSettleTimeoutMs: 100
+# F10 (AC 10.4): Kỷ niệm -> hiệu ứng hoài niệm "Một kỷ niệm từ [ngày tạo]." rồi chạm bỏ qua -> Chi tiết.
+- extendedWaitUntil:
+    visible: "Một kỷ niệm từ.*"
+    timeout: 10000
+- tapOn:
+    point: "50%,50%"
+    waitToSettleTimeoutMs: 100
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
@@ -155,7 +175,13 @@ tags:
 - assertVisible: "Quyet dinh nay dung den muc nao"
 - tapOn:
     id: "reflect-star-4"
-- tapOn: "Hoàn tất"
+- tapOn:
+    text: "Hoàn tất"
+    waitToSettleTimeoutMs: 100
+# F10 (AC 10.1, 10.5): 4 sao -> chúc mừng; KHÔNG chạm, hiệu ứng tự kết thúc (2-3 giây) rồi tự sang Chi tiết.
+- extendedWaitUntil:
+    visible: 'Tuyệt vời!\s+Bạn đã làm được\.'
+    timeout: 10000
 - extendedWaitUntil:
     visible: "Chi tiết.*"
     timeout: 15000
