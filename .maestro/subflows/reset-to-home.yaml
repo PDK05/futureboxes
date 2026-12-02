@@ -41,10 +41,29 @@ appId: host.exp.exponent
       visible: "Đóng"
     commands:
       - tapOn: "Đóng"
-# F13: sau clearState (hoặc lần đầu) app hiện giới thiệu; bỏ qua để vào Màn hình Chính. CHƯA CHẠY (E2E để cuối).
+# F13: sau clearState (hoặc lần đầu) app hiện giới thiệu; bỏ qua để vào Màn hình Chính.
 - extendedWaitUntil:
     visible: "Lưu trữ|Bỏ qua"
     timeout: 30000
+# Màn giới thiệu có chữ "Bỏ qua" nên bước chờ đầu có thể khớp TRƯỚC khi tấm "Continue" / menu nhà phát triển
+# của Expo Go kịp hiện; khi đó menu che màn hình và chạm "Bỏ qua" không tới app (E2E 2026-12-01, smoke rớt).
+# Đóng menu nếu nó hiện muộn, rồi mới chạm "Bỏ qua".
+- runFlow:
+    when:
+      visible: "Continue"
+    commands:
+      - tapOn: "Continue"
+      - extendedWaitUntil:
+          visible: "Open DevTools"
+          timeout: 10000
+- runFlow:
+    when:
+      visible: "Open DevTools"
+    commands:
+      - back
+      - extendedWaitUntil:
+          notVisible: "Open DevTools"
+          timeout: 10000
 - runFlow:
     when:
       visible: "Bỏ qua"
