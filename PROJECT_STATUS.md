@@ -35,11 +35,11 @@
 | F7 Push Notification | ✅ | ✅ (459 test) | 🟡 6 flow; chạm thông báo cần development build | ✅ duyệt trước |
 | F8 Open Capsule | ✅ | ✅ (497 test) | ✅ open-capsule (cần đổi giờ emulator: `npm run test:e2e:open`) | ✅ duyệt trước |
 | F9 Reflection Response | ✅ | ✅ (543 test) | ✅ open-capsule mở rộng: Mục tiêu Có, Kỷ niệm, Quyết định 4 sao (`npm run test:e2e:open`) | ✅ duyệt trước |
-| F10 Celebration Effects | ✅ | ✅ (704 test) | ✅ open-capsule mở rộng: hiệu ứng chúc mừng (chạm bỏ qua và tự kết thúc), hoài niệm Kỷ niệm (`npm run test:e2e:open`) | ☐ chờ duyệt |
+| F10 Celebration Effects | ✅ | ✅ (704 test) | ✅ open-capsule mở rộng: hiệu ứng chúc mừng (chạm bỏ qua và tự kết thúc), hoài niệm Kỷ niệm (`npm run test:e2e:open`) | ✅ người dùng duyệt 2026-12-02 |
 | F11 Archive/History | ✅ | ✅ (634 test) | ✅ home-archive (Lưu trữ mới) + open-capsule mở rộng: Chi tiết đúng nội dung/câu trả lời, Lưu trữ thấy hộp (`npm run test:e2e:open`) | ✅ duyệt trước |
-| F12 Delete Opened Capsule | ✅ | ✅ (729 test) | 🟡 phần F12 đạt trên bản tạm của open-capsule (xóa từ Chi tiết, vuốt trái, hộp cuối -> trống); bản `.maestro` cuối (sau sửa create-form, reset-to-home, open-capsule) CHƯA chạy lại trọn vẹn vì phải dừng E2E khi ổ C đầy | ☐ chờ duyệt |
-| F13 Onboarding | ✅ | ✅ (762 test) | 🟡 `.maestro/onboarding.yaml` đã viết, chưa chạy (để đợt cuối); `reset-to-home.yaml` đã thêm bước Bỏ qua giới thiệu, chưa chạy | ☐ chờ duyệt |
-| F14 Empty States | ✅ | ✅ (774 test) | ⏸ chưa chạy, để đợt cuối (`home-empty.yaml` đã mở rộng: Lưu trữ trống + nút tạo hộp) | ☐ chờ duyệt |
+| F12 Delete Opened Capsule | ✅ | ✅ (729 test) | 🟡 phần F12 đạt trên bản tạm của open-capsule (xóa từ Chi tiết, vuốt trái, hộp cuối -> trống); bản `.maestro` cuối (sau sửa create-form, reset-to-home, open-capsule) CHƯA chạy lại trọn vẹn vì phải dừng E2E khi ổ C đầy | ✅ người dùng duyệt 2026-12-02 |
+| F13 Onboarding | ✅ | ✅ (762 test) | 🟡 `.maestro/onboarding.yaml` đã viết, chưa chạy (để đợt cuối); `reset-to-home.yaml` đã thêm bước Bỏ qua giới thiệu, chưa chạy | ✅ người dùng duyệt 2026-12-02 |
+| F14 Empty States | ✅ | ✅ (774 test) | ⏸ chưa chạy, để đợt cuối (`home-empty.yaml` đã mở rộng: Lưu trữ trống + nút tạo hộp) | ✅ người dùng duyệt 2026-12-02 |
 
 ## Việc để sau
 - F2: tải lại ngầm (không nháy khung chờ) khi chạm hộp không còn tồn tại; nâng Toast thành thành phần dùng chung + ghi vào skill `futureboxes-ui` (cân nhắc ở F11/F12).
